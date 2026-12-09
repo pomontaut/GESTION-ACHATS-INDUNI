@@ -5,7 +5,6 @@ import type { LigneSpend } from '../data/spend'
 import { MOIS_COURTS, SEUIL_QUEUE_CHF, dernierMois, groupeAchat, lignesSpend, sommeParCle, totaux, variation } from '../data/spend'
 import type { GroupeAchat } from '../data/spend'
 import { calculContrats } from '../data/analyseContrat'
-import { enBfa } from '../data/spend'
 import { entiteLabel } from '../data/palette'
 import { dateFichier, exportXlsx } from '../lib/exportExcel'
 import { BarresH, Camembert, CumulChart } from './DepenseCharts'
@@ -186,7 +185,7 @@ export default function SyntheseTab({ onZoom, onOuvrirContrats }: { onZoom?: (no
 
   // Contrats (BFA) : dépense, nombre de fournisseurs sous contrat, N-1 à période égale et à périmètre constant.
   const contrats = useMemo(
-    () => (toutesAnnees ? null : calculContrats({ base: enBfa(base), comparer: true, an, dansCur: (l) => l.annee === an && l.mois <= moisMax, dansPrev: (l) => l.annee === an1 && l.mois <= moisMax })),
+    () => (toutesAnnees ? null : calculContrats({ base, comparer: true, an, dansCur: (l) => l.annee === an && l.mois <= moisMax, dansPrev: (l) => l.annee === an1 && l.mois <= moisMax })),
     [base, an, an1, moisMax, toutesAnnees],
   )
 

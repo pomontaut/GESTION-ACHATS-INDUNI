@@ -42,7 +42,7 @@ function Bloc({ titre, aide, onExcel, children }: { titre: string; aide?: string
 }
 
 export default function ContratsTab({ onZoom }: { onZoom?: (nom: string) => void }) {
-  const P = usePeriodeSpend(true)
+  const P = usePeriodeSpend()
   const r = useMemo(() => (P.charge ? calculContrats(P) : null), [P])
   const [filtreStatut, setFiltreStatut] = useState<StatutContrat | ''>('')
   const [familleCand, setFamilleCand] = useState('')
@@ -166,10 +166,6 @@ export default function ContratsTab({ onZoom }: { onZoom?: (nom: string) => void
       <p className="text-xs text-slate-500">
         <strong>{libPeriode}</strong>
         {comparer ? ` comparé à ${libPrev} (même période)` : ''} — {entite ? entiteLabel(entite) : 'toutes entités'} — montants HT.
-        {' '}<strong>CA revenant à INDUNI</strong> : pour un consortium, seule la part INDUNI est comptée (tableau « Consortiums 2026 ») — c'est la base du calcul du BFA.
-        {P.inconnuCur > 0.5 && (
-          <span className="text-amber-700"> Part inconnue (non comptée) : {Math.round(P.inconnuCur).toLocaleString('fr-CH')} CHF de dépense consortium sans chantier ou hors tableau.</span>
-        )}
       </p>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

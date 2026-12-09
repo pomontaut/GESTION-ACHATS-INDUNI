@@ -10,7 +10,7 @@ const pc = (v: number) => `${v.toLocaleString('fr-CH', { minimumFractionDigits: 
 
 /** Dépense (CA des fournisseurs) sous contrat : montant, part de la dépense, factures, comparaison N-1 à période égale. */
 export default function DepenseSousContrat({ onZoom }: { onZoom?: (nom: string) => void }) {
-  const P = usePeriodeSpend(true)
+  const P = usePeriodeSpend()
   const { base, comparer, an, libPeriode, libPrev, dansCur, dansPrev } = P
 
   const r = useMemo(() => {

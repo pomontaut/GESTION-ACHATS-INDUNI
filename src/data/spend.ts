@@ -1,9 +1,5 @@
 import type { DepenseFournisseur } from './depenses'
 import { anneeComptable } from './depenses'
-import partsData from './consortiumsParts.json'
-
-/** Part INDUNI (%) par n° de chantier consortium (tableau « Consortiums 2026 ») ; absent = part inconnue. */
-export const PART_INDUNI = new Map<string, number>((partsData as { chantier: string; induniPct: number }[]).map((c) => [c.chantier, c.induniPct]))
 
 // Calculs communs aux onglets « Synthèse direction » et « Fournisseurs (acheteurs) » : lignes de dépense HT,
 // comparaison à période égale (cumul à fin septembre 2026 vs cumul à fin septembre 2025…).
@@ -19,11 +15,6 @@ export interface LigneSpend {
   mois: number // 0-11
   jour: number // 1-31 (jour de la date COFI)
   montant: number // HT
-  /** CA revenant à INDUNI (base du suivi de contrat / BFA) : montant entier pour un chantier INDUNI, montant × part INDUNI
-   * pour un consortium dont la part est connue, 0 si la part est inconnue (jamais estimée : voir `inconnu`). */
-  bfa: number
-  /** Montant consortium (100 %) dont la part INDUNI est inconnue (chantier absent du tableau ou sans chantier). */
-  inconnu: number
   facture: boolean
 }
 
@@ -35,8 +26,6 @@ export function lignesSpend(fournisseurs: DepenseFournisseur[]): LigneSpend[] {
       const date = d.dateCofi || d.dateDoc
       if (!a || !/^\d{4}$/.test(a) || !date) continue
       const m = Number(date.slice(5, 7)) - 1
-      const consortium = d.aff === 'CONSORTIUM'
-      const part = consortium && d.chantier && PART_INDUNI.has(d.chantier) ? PART_INDUNI.get(d.chantier)! : null
       out.push({
         nfr: f.nfr,
         nom: f.nom,
@@ -48,8 +37,6 @@ export function lignesSpend(fournisseurs: DepenseFournisseur[]): LigneSpend[] {
         mois: m >= 0 && m < 12 ? m : 0,
         jour: Number(date.slice(8, 10)) || 1,
         montant: d.montant ?? 0,
-        bfa: consortium ? (part != null ? ((d.montant ?? 0) * part) / 100 : 0) : (d.montant ?? 0),
-        inconnu: consortium && part == null ? (d.montant ?? 0) : 0,
         facture: d.genre === 'Facture' && d.montant != null,
       })
     }
@@ -73,9 +60,6 @@ export function dernierMois(lignes: LigneSpend[], a: string): number {
   for (const l of lignes) if (l.annee === a && l.mois > m && l.montant !== 0) m = l.mois
   return m < 0 ? 11 : m
 }
-
-/** Lignes « CA INDUNI » : le montant devient la part INDUNI (suivi de contrat, calcul du BFA). */
-export const enBfa = (l: LigneSpend[]): LigneSpend[] => l.map((x) => (x.bfa === x.montant ? x : { ...x, montant: x.bfa }))
 
 export const MOIS_COURTS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']
 
