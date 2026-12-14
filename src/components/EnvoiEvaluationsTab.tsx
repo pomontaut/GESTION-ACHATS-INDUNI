@@ -16,6 +16,7 @@ import {
   normaliserEvaluateur,
 } from '../data/invitationsEvaluation'
 import type { Invitation } from '../data/invitationsEvaluation'
+import SyntheseEnvoiEvaluations from './SyntheseEnvoiEvaluations'
 
 // Onglet « Envoi et suivi des évaluations » (comptes acheteurs) : envoi d'un lien d'évaluation pour UN chantier à un
 // conducteur de travaux (chantier, évaluateur, période et année imposés), puis suivi en temps réel (rafraîchi toutes les 20 s).
@@ -351,6 +352,14 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
           </table>
         </div>
       </div>
+
+      <SyntheseEnvoiEvaluations
+        evaluations={evsAnnee}
+        annee={anneeSuivi}
+        depenseEvaluee={Object.values(depenses).reduce((s, v) => s + v, 0)}
+        nbEnvois={duneAnnee.length}
+        nbTermines={duneAnnee.filter((i) => i.statut === 'termine').length}
+      />
     </div>
   )
 }
