@@ -54,7 +54,7 @@ const PROFIL_PUBLIC: Profile = {
   id: 'public', email: '', fullName: '', isAdmin: false,
   canViewOverview: true, canViewSecteur: true, canViewComparaison: true, canViewBlacklist: true, canViewZoomEvaluation: true,
   canViewDepense: false, canViewConsortium: false, canViewFormulaire: false, canViewChantiers: false, canViewSynthese: false,
-  canViewAnalyseFournisseurs: false, canViewPaiement: false, canViewRequete: false, canViewContrats: false,
+  canViewAnalyseFournisseurs: false, canViewPaiement: false, canViewRequete: false, canViewContrats: false, canViewContratheque: false,
   canViewZoomFournisseur: false, canViewBfa: false, canViewEnvoiEvaluations: false, canViewSeanceLancement: false,
   canViewFournisseurs: false, createdAt: '',
 }
