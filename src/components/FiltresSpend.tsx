@@ -65,7 +65,7 @@ export function BarreFiltresSpend() {
   if (!f) return null
   const chip = (actif: boolean) =>
     actif
-      ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' }
+      ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' }
       : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }
   return (
     <div className="card !py-3 space-y-2 sticky top-0 z-10 shadow-sm">

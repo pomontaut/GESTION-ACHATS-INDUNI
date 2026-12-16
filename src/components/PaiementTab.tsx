@@ -211,7 +211,7 @@ export default function PaiementTab({ onZoom }: { onZoom?: (nom: string) => void
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs uppercase text-slate-500 mr-1">Entité</span>
           {['', ...entites].map((e) => (
-            <button key={e || 'toutes'} className="px-2 py-0.5 rounded-full text-xs font-medium border" style={entite === e ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }} onClick={() => setEntite(e)}>
+            <button key={e || 'toutes'} className="px-2 py-0.5 rounded-full text-xs font-medium border" style={entite === e ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }} onClick={() => setEntite(e)}>
               {e ? entiteLabel(e) : 'Toutes entités'}
             </button>
           ))}
@@ -219,7 +219,7 @@ export default function PaiementTab({ onZoom }: { onZoom?: (nom: string) => void
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-xs uppercase text-slate-500 mr-1">Année</span>
           {[...annees, 'toutes'].map((a) => (
-            <button key={a} className="px-2 py-0.5 rounded-full text-xs font-medium border" style={anneeSel === a ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }} onClick={() => setAnnee(a)}>
+            <button key={a} className="px-2 py-0.5 rounded-full text-xs font-medium border" style={anneeSel === a ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }} onClick={() => setAnnee(a)}>
               {a === 'toutes' ? 'Toutes années' : a}
             </button>
           ))}
@@ -358,7 +358,7 @@ export default function PaiementTab({ onZoom }: { onZoom?: (nom: string) => void
         titre={`Répartition du retard de paiement par facture — ${contexte}`}
         onExcel={() => exportXlsx(`repartition_retards_${dateFichier()}`, [{ nom: 'Répartition', lignes: [[contexte], ['Classe', 'Factures', '% des factures payées', 'Montant CHF HT'], ...repartition.map((r) => [r.label, r.nb, Math.round(r.pct * 10) / 10, Math.round(r.ht)] as (string | number | null)[])] }])}
       >
-        <BarresH lignes={repartition.map((r) => ({ label: r.label, valeur: r.nb, pct: r.pct }))} couleur="#4f46e5" />
+        <BarresH lignes={repartition.map((r) => ({ label: r.label, valeur: r.nb, pct: r.pct }))} couleur="#0039A6" />
         <p className="text-[11px] text-slate-400">Barres = nombre de factures payées dans chaque classe de retard (paiement − échéance).</p>
       </Section>
 

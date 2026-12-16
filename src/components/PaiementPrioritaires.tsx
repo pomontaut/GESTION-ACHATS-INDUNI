@@ -125,7 +125,7 @@ export default function PaiementPrioritaires({ factures, arret, libelle, onZoom 
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
         {tuiles.map((t) => (
           <div key={t.label} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-center">
-            <div className="text-xl font-bold" style={{ color: t.couleur ?? '#4f46e5' }}>{t.valeur}</div>
+            <div className="text-xl font-bold" style={{ color: t.couleur ?? '#0039A6' }}>{t.valeur}</div>
             <div className="text-[11px] text-slate-500 leading-tight">{t.label}</div>
             {t.sous && <div className="text-[10px] text-slate-400 mt-0.5">{t.sous}</div>}
           </div>

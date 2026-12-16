@@ -401,7 +401,7 @@ export default function DepenseTab({ onZoom }: { onZoom: (nom: string) => void }
           className="px-2 py-0.5 rounded-full text-xs font-medium border transition-colors"
           style={
             !selectedEntite
-              ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' }
+              ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' }
               : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }
           }
           onClick={() => setSelectedEntite(null)}
@@ -430,7 +430,7 @@ export default function DepenseTab({ onZoom }: { onZoom: (nom: string) => void }
           className="px-2 py-0.5 rounded-full text-xs font-medium border transition-colors"
           style={
             !selectedAnnee
-              ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' }
+              ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' }
               : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }
           }
           onClick={() => setSelectedAnnee(null)}
@@ -443,7 +443,7 @@ export default function DepenseTab({ onZoom }: { onZoom: (nom: string) => void }
             className="px-2 py-0.5 rounded-full text-xs font-medium border transition-colors"
             style={
               selectedAnnee === annee
-                ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' }
+                ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' }
                 : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }
             }
             onClick={() => setSelectedAnnee(annee)}

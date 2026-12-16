@@ -95,14 +95,14 @@ function TrendChart({ data }: { data: { annee: number; moyenne: number }[] }) {
             </text>
           </g>
         ))}
-        <path d={pathD} fill="none" stroke="#4f46e5" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={pathD} fill="none" stroke="#0039A6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
         {data.map((d, i) => (
           <g key={d.annee}>
             <circle
               cx={x(i)}
               cy={y(d.moyenne)}
               r={hover === i ? 6 : 4}
-              fill="#4f46e5"
+              fill="#0039A6"
               stroke="white"
               strokeWidth={1.5}
               onMouseEnter={() => setHover(i)}
