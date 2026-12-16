@@ -33,6 +33,7 @@ export type SousSectionView =
   | 'zoomFournisseur'
   | 'bfa'
   | 'envoiEvaluations'
+  | 'contratheque'
 
 export interface SousSectionDef {
   view: SousSectionView
@@ -79,6 +80,7 @@ export const SECTIONS: SectionDef[] = [
       { view: 'chantiers', label: '🏗 Analyse chantier', permission: 'canViewChantiers' },
       { view: 'paiement', label: '💳 Paiement', permission: 'canViewPaiement' },
       { view: 'contrats', label: '📑 Analyse contrat', permission: 'canViewContrats' },
+      { view: 'contratheque', label: '🗂 Contrathèque', permission: 'canViewContratheque' },
       { view: 'requete', label: '🔎 Requête', permission: 'canViewRequete' },
       { view: 'zoomFournisseur', label: '🔍 Zoom fournisseur', permission: 'canViewZoomFournisseur' },
     ],

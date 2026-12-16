@@ -108,6 +108,7 @@ function AppConnectee() {
           canViewAnalyseFournisseurs: false,
           canViewPaiement: false,
           canViewRequete: false,
+          canViewContratheque: false,
           canViewContrats: false,
           canViewZoomFournisseur: false,
           canViewBfa: false,

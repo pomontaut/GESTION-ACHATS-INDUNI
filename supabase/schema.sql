@@ -128,6 +128,7 @@ create table profiles (
   can_view_analyse_fournisseurs boolean not null default false,
   can_view_paiement boolean not null default false,
   can_view_requete boolean not null default false,
+  can_view_contratheque boolean not null default false,
   can_view_contrats boolean not null default false,
   can_view_envoi_evaluations boolean not null default false,
   can_view_zoom_fournisseur boolean not null default false,

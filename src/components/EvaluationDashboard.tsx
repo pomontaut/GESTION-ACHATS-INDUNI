@@ -30,6 +30,7 @@ import ChantiersTab from './ChantiersTab'
 import FicheEvolutionFournisseur from './FicheEvolutionFournisseur'
 import PaiementTab from './PaiementTab'
 import SyntheseTab from './SyntheseTab'
+import ContrathequeTab from './ContrathequeTab'
 import AnalyseFournisseursTab from './AnalyseFournisseursTab'
 import RequeteTab from './RequeteTab'
 import ContratsTab from './ContratsTab'
@@ -578,6 +579,8 @@ function EvaluationDashboardInner({ profile, section }: { profile: Profile; sect
       {view === 'paiement' && <PaiementTab onZoom={setEvolNom} />}
 
       {view === 'contrats' && <ContratsTab onZoom={setEvolNom} />}
+
+      {view === 'contratheque' && <ContrathequeTab onZoom={setEvolNom} />}
 
       {view === 'requete' && <RequeteTab onZoom={setEvolNom} />}
 

@@ -1,0 +1,3770 @@
+{
+ "genere": "2026-12-16",
+ "contrats": [
+  {
+   "id": 1,
+   "nom": "ACO PASSAVANT",
+   "nfr": [
+    150180
+   ],
+   "refContrat": null,
+   "acheteur": "Pierre Olivier MONTAUT",
+   "acheteurCode": "POM",
+   "famille": "CANIVEAU",
+   "format": "Document ACO",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "Via marchand HGC 2% 30 JOURS - 60JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "MTZ (hausse matières) dès 15.04.2026 : 5 % (Stormbrixx 20 %)",
+   "lien": "M-files",
+   "logistique": "voir accord: tableau pour fonte et tableau pour caniveau",
+   "noteExploitation": "refacturation vers HGC",
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": null,
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 2,
+   "nom": "ALBANESE",
+   "nfr": [
+    767555
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ACCESSOIRES COFFRAGE",
+   "format": "Document Albanese",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-08-25",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-07-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier : le document indique « valable jusqu'au 30.06.2027 »",
+   "lien": "M-files",
+   "logistique": "• Jusqu'à Fr. 2'000.00 net: plus frais de transport\n• A partir de Fr. 2'000.00 net: Taxe globale de Fr. 139.00 par livraison.",
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": null,
+     "uniteSeuil": "CHF",
+     "seuils": [
+      40000,
+      100000,
+      200000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 3,
+   "nom": "ALIGRO",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis (votre liste : ristourne sur CA 2022)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 4,
+   "nom": "ALZO AG",
+   "nfr": [
+    966918
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ANNEAUX D'ETANCHEITE",
+   "format": "Document Alzo",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2022,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Tarifs 2023 confirmés pour 2026",
+   "lien": "M-files",
+   "logistique": "Frais de transport: 12 chf (commande < 300 CHF)",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 5,
+   "nom": "ANCOTECH",
+   "nfr": [
+    220149
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "COMAX",
+   "format": "Document ANCOTECH",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Listes de prix 2026 Ancoforte / COMAX-X ; votre liste : ristourne 2025 corrigée en 2026 et ristourne fin de chantier STEP d'Aïre – aucun document trouvé",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": "Ristourne générale + ristourne spécifique Comax",
+   "aVerifier": false,
+   "sansDocument": true,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne générale – CA net, commandes directes (hors revendeurs), consortiums au prorata",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000,
+      400000,
+      800000,
+      1600000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "remarque": "Uniquement Comax/hors consortium",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      200000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 6,
+   "nom": "ARAG BAU AG",
+   "nfr": [
+    546035
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MACHINES / LOCATION",
+   "format": "Contrat ARAG",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2017,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : contrat 2017",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Location, pièces et machines (hors transports, carburant, assurance, main d’œuvre)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 7,
+   "nom": "ARVAL",
+   "nfr": [
+    106694453
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "LEASING VEHICULE",
+   "format": "Document Arval",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2028-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": "Cartes carburant Shell à 1 CHF/mois, créditées avec le bonus (mail Y. Broccard 29.04.2026)",
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Bonus carburant Shell",
+     "uniteSeuil": "L",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "Cts/l",
+     "taux": [
+      10
+     ]
+    },
+    {
+     "remarque": "Bonus livraison",
+     "uniteSeuil": "Unité",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF",
+     "taux": [
+      500
+     ]
+    },
+    {
+     "remarque": "Cartes carburant Shell facturées 1 CHF/mois, recréditées avec le bonus (mail Y. Broccard 29.04.2026)",
+     "uniteSeuil": "Carte/mois",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF",
+     "taux": [
+      1
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 8,
+   "nom": "AVESCO RENT SA",
+   "nfr": [
+    518572,
+    542927
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "LOCATION MACHINES",
+   "format": "Contrat cadre Avesco",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2017,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : contrat cadre 2017 (renégociation évoquée fin 2020 : 2,5/3 % dès 100 kCHF)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA location (réparations, assurance exclues)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      200000,
+      250000,
+      300000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 9,
+   "nom": "BAISOL AG",
+   "nfr": [
+    606030
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "PANNEAUX OSB / FIBRES",
+   "format": "Offre BAISOL",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2026,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À confirmer – offre prix nets OSB 2026 sans durée de validité indiquée",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 10,
+   "nom": "BAUWERK GROUP (BAUWERKSTATT 88)",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "PARQUET",
+   "format": "Document Bauwerk",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Accord valable pour les projets 2025-2026, sans minimum, achat via poseurs partenaires",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Projets locatifs – sur commandes HT du poseur",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2
+     ]
+    },
+    {
+     "remarque": "Projets PPE – sur commandes HT du poseur",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      4.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 11,
+   "nom": "BETON DU SALEVE",
+   "nfr": [
+    429630661
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "BETON (BPE)",
+   "format": "Document Béton du Salève",
+   "typeAccord": "Accord de BFA",
+   "paiement": "60 JOURS DATE DE FACTURE (virement)",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Contrat de coopération commerciale 2026 (droit français), facturation bimensuelle ; votre liste indique 1,1 % – le contrat 2026 prévoit 1 / 1,5 / 2 % selon paliers",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Versement conditionné à l’absence de retard de paiement",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      201000,
+      400001,
+      600001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 12,
+   "nom": "BEWETEC SA (DEBRUNNER)",
+   "nfr": [
+    450085
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "ACIER INOX / CONSOLES",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : mail 09.2024 rabais Acinox 30-40 %",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 13,
+   "nom": "BGO SA",
+   "nfr": [
+    235242562
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "BETON",
+   "format": "Document BGO",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-02-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Rabais béton CHF 45/m³, transport CHF 4/m³, adjuvants 6 %, pompage sur demande",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Note de crédit sur tous les bétons achetés au 31.12.2026 (mail S. Burnet 22.04.2026)",
+     "uniteSeuil": "m³",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/m³",
+     "taux": [
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 14,
+   "nom": "BMRA POINT P",
+   "nfr": [
+    10759
+   ],
+   "refContrat": "Compte 1000087594",
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "MATERIAUX (FRANCE)",
+   "format": "Document Point P",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Paliers non cumulatifs, consortiums inclus, avoir au plus tard le 30.04.2027",
+     "uniteSeuil": "EUR",
+     "seuils": [
+      100000,
+      150001,
+      250001,
+      300001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.5,
+      2,
+      2.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 15,
+   "nom": "CABLOTRAC",
+   "nfr": [
+    414186
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis (votre liste : 2 % sur CA)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 16,
+   "nom": "CANPLAST SA",
+   "nfr": [
+    883849
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "CANALISATION PVC / PE",
+   "format": "Document Canplast",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-05",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Conditions 2026 dès 05.01.2026 ; hausses 2026 non comprises",
+   "lien": "M-files",
+   "logistique": "Franco dès CHF 2'000 net ; nouveaux tarifs transport dès 01.04.2026",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Sur CA net 2026 (contrat-cadre du 02.06.2026)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      550000,
+      700000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      2.5,
+      2.8
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 17,
+   "nom": "CAP ETANCHEITE SARL",
+   "nfr": [
+    702464
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ETANCHEITE",
+   "format": "Mail Cap Etanchéité",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Confirmé par mail (P. Cazes)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      50000,
+      100000,
+      200000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      1,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 18,
+   "nom": "CHALLANDE & FILS SA",
+   "nfr": [
+    203835
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "MATERIAUX / AMENAGEMENTS EXT.",
+   "format": "Document Challande",
+   "typeAccord": "Accord de BFA",
+   "paiement": "2% 30 JOURS - 60 JOURS NET (liants vrac : 30 jours net)",
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "1er novembre pour l'année suivante",
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Exclus : liants/ciments/mortiers vrac, liquidations, taxes, emballages, transports",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      300000,
+      500000,
+      750000,
+      1000000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.75,
+      1,
+      1.25,
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 19,
+   "nom": "CHN TRANSPORTS SA",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "TRANSPORTS / GRUES / BENNES",
+   "format": "Document CHN",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2024-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": "jusqu'à nouvel avis",
+   "bfa": false,
+   "remarques": "À confirmer – tarifs 2024 valables jusqu'à nouvel avis, aucun document plus récent",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 20,
+   "nom": "CIMENTS VIGIER SA",
+   "nfr": [
+    142460,
+    182034
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "CIMENT",
+   "format": "Document Vigier",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "Facturation via HGC",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2029-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Accord de prix 2026-2029 (grands chantiers > 5'000 To / petits < 5'000 To) ; rabais mensuel 43.60 CHF/To ; paliers bonus fixés pour 2026 ; volumes béton Vigier (Pro Béton / GCM) inclus dans le tonnage du bonus",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Bonus annuel volume 2026 (bétons Vigier inclus dans le tonnage)",
+     "uniteSeuil": "To",
+     "seuils": [
+      25000,
+      30000,
+      35000,
+      45000
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      2,
+      2.5,
+      2.75,
+      3.5
+     ]
+    },
+    {
+     "remarque": "Note de crédit annuelle, tous chantiers confondus",
+     "uniteSeuil": "To",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      4
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 21,
+   "nom": "COPYTREND SA GENEVE",
+   "nfr": [
+    143489,
+    198368,
+    543333,
+    305202541
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "REPROGRAPHIE",
+   "format": "Accord-cadre Induni",
+   "typeAccord": "Contrat cadre Induni",
+   "paiement": "60 JOURS NETS",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": "Préavis 30 jours pour la fin d’un mois",
+   "debut": "2026-11-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2028-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Prix selon conditions Copytrend du 01.10.2025 (Annexe 1)",
+   "lien": "M-files",
+   "logistique": "Livraison incluse Genève et canton ; Nyon/Lausanne sur accord",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 22,
+   "nom": "CREABETON MATERIAUX AG",
+   "nfr": [
+    422012,
+    641070,
+    394799174
+   ],
+   "refContrat": "Client 11947",
+   "acheteur": "Pierre Olivier MONTAUT",
+   "acheteurCode": "POM",
+   "famille": "PREFABRIQUES BETON",
+   "format": "Document Creabeton",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-09",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Nouvelle liste de prix au 01.07.2026 ; votre liste indique une ristourne sur CA alors que Creabeton l'a supprimée pour 2026",
+   "lien": "M-files",
+   "logistique": "Participation transport : 260 CHF (≤3 t), 210 CHF (3-8 t), 160 CHF (8-14 t) ; déch. grue 19 CHF",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 23,
+   "nom": "CRISTALINE",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 24,
+   "nom": "CSP CHABLAIS SERVICE PROPRETE",
+   "nfr": [
+    620750,
+    852536,
+    862536
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "BALAYAGE / LOCATION ENGINS",
+   "format": "Tarifs CSP",
+   "typeAccord": "Liste prix ou rabais non négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 25,
+   "nom": "DEBRUNNER ACIFER SA ROMANDIE",
+   "nfr": [
+    198389,
+    105973005
+   ],
+   "refContrat": "Compte 70000287",
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "PRODUITS TECHNIQUES",
+   "format": "Document Debrunner",
+   "typeAccord": "Accord de BFA",
+   "paiement": "30 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Hors aciers/métaux et ferblanterie GMP 6 ; consortiums pilotes exclus sauf accord ; crédit janv. 2027",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000,
+      150000,
+      200000,
+      300000,
+      400000,
+      500000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      2.5,
+      3.5,
+      3.75,
+      4,
+      4.25
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 26,
+   "nom": "DIETRICH ISOL",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ISOLATION",
+   "format": "Document Dietrich",
+   "typeAccord": "Accord de BFA",
+   "paiement": "Facturation via marchands",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Hausses de prix dès avril 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Facturé par Induni au T1 N+1 sur la base des factures marchands",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      250000,
+      500000,
+      750000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      1,
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 27,
+   "nom": "DÖRKEN AG",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "MEMBRANES / DRAINAGE",
+   "format": "Document Dörken",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "Facturation via Gétaz-Miauton",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Conditions V2 dès 01.07.2026 (hausse 19 %) ; remise d'implantation 5 % jusqu'au 31.12.2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Offres/commandes/livraisons directes Dörken, facturation Gétaz-Miauton ; consortiums sur accord",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      50000,
+      100000,
+      200000,
+      300000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 28,
+   "nom": "E-CARUP",
+   "nfr": [],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 29,
+   "nom": "EFCO BEFESTIGUNGSTECHNIK AG",
+   "nfr": [
+    266306
+   ],
+   "refContrat": "Client 0502012",
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "FIXATIONS / CONSOMMABLES",
+   "format": "Document EFCO",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2023-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2023-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier accord bonus : 2023 (liste de prix 11.2024)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Consommables, hors outillage électrique",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      150000,
+      180000,
+      200000,
+      250000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2.5,
+      4,
+      5.5,
+      6.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 30,
+   "nom": "ERTEC SA",
+   "nfr": [
+    10360
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "LABORATOIRE / ESSAIS",
+   "format": "Liste de prix ERTEC",
+   "typeAccord": "Liste prix ou rabais non négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-04-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-01-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 31,
+   "nom": "FACCHINETTI AUTO (BMW)",
+   "nfr": [
+    730075,
+    795054
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "VEHICULES",
+   "format": "Accord BMW Group Fleet",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-21",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Rabais flotte BMW : cat. I 24 % + 4 % Swiss Bonus, cat. II 28 %, cat. III 26 %",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 32,
+   "nom": "FAVRE SA – PANIERS COMPTA 2026",
+   "nfr": [
+    204995
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "GOUJONS / ACCESSOIRES",
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 33,
+   "nom": "FAVRE SA – PANIERS STEP 2026",
+   "nfr": [
+    204995
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "GOUJONS / ACCESSOIRES",
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": "FAVRE SA – PANIERS COMPTA 2026"
+  },
+  {
+   "id": 34,
+   "nom": "FIRE SYSTEM SA",
+   "nfr": [
+    483549,
+    217775441,
+    299073084,
+    315956239
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "FS BLOC (COUPE-FEU)",
+   "format": "Document Fire System",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-05-06",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Rabais de base 20 % sur liste FS Bloc 2026 ; accord non signé dans le document – à vérifier",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Rabais de fidélité supplémentaire (s’ajoute aux 20 %)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 35,
+   "nom": "FIXIT AG",
+   "nfr": [
+    420908
+   ],
+   "refContrat": "Contrat annuel 0100003631",
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "MORTIERS / BETONS SECS",
+   "format": "Document Fixit",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Fixit 920 sacs à -52 % (mail 03.06.2026) ; suppléments matières/logistique 2026 en sus",
+   "lien": "M-files",
+   "logistique": "Transport, palettes et autres frais facturés en sus",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Fixit 920 vrac",
+     "uniteSeuil": "To",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      4
+     ]
+    },
+    {
+     "remarque": "Fixit 920 sacs",
+     "uniteSeuil": "To",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 36,
+   "nom": "GANAMAT SA",
+   "nfr": [
+    113699912
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ACCESSOIRES ARMATURE",
+   "format": "Offre annuelle Ganamat",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": "30 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-07",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Offre de prix annuelle 2026 (ligatures, taquets, distanceurs) sans date de fin ; offre métal déployé du 01.10.2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 37,
+   "nom": "GARAGE ELEZI",
+   "nfr": [
+    112260554
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "ENTRETIEN VEHICULES",
+   "format": "Convention Elezi",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2021-04-30",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À confirmer – convention « long terme » sans échéance : 20 % sur pièces et sur main d'œuvre (98 CHF/h)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 38,
+   "nom": "GETAZ-MIAUTON SA",
+   "nfr": [
+    205800
+   ],
+   "refContrat": "Clients 020012059 / 024001360 / 030000195",
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "MATERIAUX / BOIS / OUTILLAGE",
+   "format": "Document Getaz",
+   "typeAccord": "Accord de BFA",
+   "paiement": "2% 30 JOURS - 45 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-12-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-11-30",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Période de calcul close au 30.11.2026 – note de crédit début 2027, accord 2027 à négocier",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Départ dépôt – hors ciment vrac, escomptes, palettes, prestations",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      500000,
+      800000,
+      1000000,
+      1200000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      2.5,
+      3,
+      3.5
+     ]
+    },
+    {
+     "remarque": "Transit",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      500000,
+      800000,
+      1000000,
+      1200000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      0.75,
+      1,
+      1.25
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 39,
+   "nom": "GH SA",
+   "nfr": [
+    207177,
+    591427
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MATERIEL DE CHANTIER",
+   "format": "Document GH",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2017-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : conditions préférentielles du 02.05.2017 (pièces 7 %, Secatol 20 % ; taux manuscrits modifiés)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA net hors centrales à béton et grues",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      200000,
+      400000,
+      600000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.25,
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 40,
+   "nom": "GONON ISOLATION AG",
+   "nfr": [
+    177196
+   ],
+   "refContrat": "Client 1002143",
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "ISOLATION",
+   "format": "Document Gonon",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": "3% 30 JOURS - 45 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-09-15",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Conditions prix nets du 15.09.2025 sans échéance ; prix courant isolation mars 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 41,
+   "nom": "GRUYERE METAL SA",
+   "nfr": [
+    278824979
+   ],
+   "refContrat": null,
+   "acheteur": "Pierre Olivier MONTAUT",
+   "acheteurCode": "POM",
+   "famille": "CONSTRUCTION METALLIQUE",
+   "format": "Mail Gruyère Métal",
+   "typeAccord": "Accord de BFA",
+   "paiement": "Escompte 2% si paiement ≤ 60 j (fourniture + montage) / ≤ 30 j (fourniture seule)",
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "Réévaluation en début d’année",
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Proposition du fournisseur (mail R. Berisha) – acceptation Induni à confirmer",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne annuelle sans échéance ; escompte 2 % en sus",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      500000,
+      750000,
+      1000000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      1,
+      1.25,
+      1.5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 42,
+   "nom": "GYGER LEVAGES SARL",
+   "nfr": [
+    442141,
+    548975
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "LEVAGE",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : contrat cadre 2023",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 43,
+   "nom": "HBT-ISOL AG",
+   "nfr": [
+    107138
+   ],
+   "refContrat": "Débiteur 13003",
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "APPUIS / ISOLATION ACOUSTIQUE",
+   "format": "Document HBT-Isol",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30 JOURS NETS",
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": "jusqu'à nouvel ordre",
+   "bfa": true,
+   "remarques": "Rabais par groupe de produits (20 à 75 %)",
+   "lien": "M-files",
+   "logistique": "Départ usine Stetten, supplément petites quantités selon CGV",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Pièces standard, hors ferroviaire et contrats d’entreprise",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      75000,
+      150000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 44,
+   "nom": "HELFER SA",
+   "nfr": [
+    140654
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "PREFABRIQUES BETON",
+   "format": "Document Helfer",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": "2% 30 JOURS - 45 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Conditions annuelles 2026 (rabais par groupe + prix nets) et liste de prix 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 45,
+   "nom": "HG COMMERCIALE (HGC)",
+   "nfr": [
+    230977
+   ],
+   "refContrat": "Compte 101570",
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "MATERIAUX DE CONSTRUCTION",
+   "format": "Document HGC",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "Préavis écrit 30 jours",
+   "debut": "2024-12-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Reconduction tacite (période en cours 01.12.2026 – 30.11.2027) ; offre de prix Induni valable jusqu’au 31.12.2026 ; ristourne SIKA via HGC : aucun document trouvé",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": true,
+   "lignesBfa": [
+    {
+     "remarque": "CA total net, consortiums inclus ; hors ciment vrac, factoring, Swisscom, palettes, prestations",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      2000000,
+      2200000,
+      2500000,
+      2800000,
+      3100000,
+      3400000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1.55,
+      1.65,
+      1.8,
+      2.1,
+      2.25,
+      2.35
+     ]
+    },
+    {
+     "remarque": "Ciment vrac Vigier",
+     "uniteSeuil": "To",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      1.75
+     ]
+    },
+    {
+     "remarque": "Produits Kerakoll",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      75000,
+      100000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3,
+      4
+     ]
+    },
+    {
+     "remarque": "Réduction prime d'assurance (fondation des membres HGC) – 2025 : CHF 10'000 versés le 01.06.2026",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF",
+     "taux": [
+      10000
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 46,
+   "nom": "HILTI (SUISSE) SA",
+   "nfr": [
+    733090
+   ],
+   "refContrat": "Client 10478609",
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "OUTILLAGE / FIXATIONS",
+   "format": "Convention Hilti",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": "Préavis 90 jours fin de mois",
+   "debut": "2025-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2025-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, dernière convention : 2025 (échue au 31.12.2025), paliers illisibles dans le scan",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 47,
+   "nom": "HOLCIM GRANULATS ET BETONS SA",
+   "nfr": [
+    149479,
+    198487,
+    218557
+   ],
+   "refContrat": "Clients 51919 / 268659",
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "BETON / GRANULATS",
+   "format": "Document Holcim",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30 JOURS SANS DEDUCTION",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Conditions VD-Ouest dès 01.07.2026 : rabais 85 CHF/m³ bétons classés, 80 CHF/m³ non classés ; ristourne = proposition du 15.04.2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Volumes bétons GE + VD-Ouest",
+     "uniteSeuil": "m³",
+     "seuils": [
+      2500,
+      5001,
+      8001
+     ],
+     "uniteTaux": "CHF/m³",
+     "taux": [
+      0.8,
+      1,
+      1.2
+     ]
+    },
+    {
+     "remarque": "Volumes graviers GE + VD-Ouest",
+     "uniteSeuil": "To",
+     "seuils": [
+      45000,
+      60001
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      0.15,
+      0.2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 48,
+   "nom": "JAQUET SA VALLORBE (FAVRE)",
+   "nfr": [
+    142968,
+    204433
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "QUINCAILLERIE / OUTILLAGE",
+   "format": "Mail Jaquet",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2021,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : échange de mails mars 2021 (paliers en kCHF, hors ciments et adjuvants)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne quincaillerie et outillage",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      300000,
+      350000,
+      400000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3.5,
+      4,
+      5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 49,
+   "nom": "JEROME SA",
+   "nfr": [
+    515770
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "MATERIAUX",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : notes de crédit 2021-2023, CA 08.2025",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 50,
+   "nom": "JURACIME SA",
+   "nfr": [
+    100983918
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "CIMENT",
+   "format": "Mail Juracime",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-05",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Accord spécifique chantier 62516 EPFL Double Deck (2'300 To ±5 %) ; avoir 2026-22 du 21.09.2026 sur 1'995 To",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne fin de chantier EPFL Double Deck",
+     "uniteSeuil": "To",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "CHF/To",
+     "taux": [
+      1
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 51,
+   "nom": "LCBE SA",
+   "nfr": [
+    296537
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "LABORATOIRE / ESSAIS",
+   "format": "Offre LCBE",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Conditions des années précédentes reconduites pour 2026 (mail B. Waeber) ; prix essais selon offre 481.2023",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne sur CA annuel HT",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      70000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 52,
+   "nom": "LEUBA HIAG SA",
+   "nfr": [
+    100123867
+   ],
+   "refContrat": "Clients 66522 / 66523 / 66945",
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "BOIS / PANNEAUX",
+   "format": "Document Leuba Hiag",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Tableurs de conditions de prix mis à jour en 2026 (dernier : 10.2026)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Montant fixe de bonus ; palier sur CA total, appliqué aux groupes de produits éligibles",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      250000,
+      300000,
+      350000,
+      400000,
+      450000
+     ],
+     "uniteTaux": "CHF",
+     "taux": [
+      3000,
+      6000,
+      8750,
+      10000,
+      12500
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 53,
+   "nom": "LEVA CORBIERES SA",
+   "nfr": [
+    442818
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ARMATURES / ACIER",
+   "format": "Document Leva",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA net direct, consortiums exclus, factures réglées au 15.02.2027",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      300000,
+      500000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3,
+      4
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 54,
+   "nom": "LEVIAT AG",
+   "nfr": [
+    108128957
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "ANCRAGES / FIXATIONS BETON",
+   "format": "Document Leviat",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Remises sur liste de prix en vigueur ; hausse catalogue 2 à 3,5 % dès janvier 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA annuel net hors transport, toutes sociétés Induni",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000,
+      200000,
+      300000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 55,
+   "nom": "LIAUDET PIAL SA",
+   "nfr": [
+    200295,
+    146607785
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "HYDROCURAGE / INSPECTION CAMERA",
+   "format": "Document Liaudet Pial",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-03-05",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Tarifs 2025/2026 partenariat privilégié GE/VD, prix 2025 maintenus en 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 56,
+   "nom": "LIEBHERR-BAUMASCHINEN AG",
+   "nfr": [
+    109001
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MACHINES",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : note de crédit ristourne 2020",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 57,
+   "nom": "LOXAM SA",
+   "nfr": [
+    200787
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "LOCATION",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : accord cadre 2017",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 58,
+   "nom": "LYRECO SWITZERLAND AG",
+   "nfr": [
+    231014
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "FOURNITURES BUREAU",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : contrat cadre 16.12.2020",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 59,
+   "nom": "MÄGERT G&C BAUTECHNIK AG (MBT)",
+   "nfr": [
+    399678
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "ACCESSOIRES COFFRAGE (NET-FORM)",
+   "format": "Document MBT",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Conditions Net-Form 2026 (rabais 30 %) + prix consommables 2026 (mail D. Hossmann)",
+   "lien": "M-files",
+   "logistique": "Franco > 3'000 CHF ; 1'500-3'000 CHF : 130 CHF ; < 1'500 CHF : 70 CHF",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 60,
+   "nom": "MAPEI SUISSE SA",
+   "nfr": [],
+   "refContrat": "Client 000664",
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "ADJUVANTS / CHIMIE CONSTRUCTION",
+   "format": "Document Mapei",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-19",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Prix nets 2026 départ Sorens / Granges-Paccot",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 61,
+   "nom": "MAX FRANK AG",
+   "nfr": [
+    641468
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "DISTANCEURS / COFFRAGE / ARMATURE",
+   "format": "Document Max Frank",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "60 JOURS",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-01-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Rabais sur liste SL Suisse 01.02.2025 ; plus-values conjoncturelles 2026 en sus",
+   "lien": "M-files",
+   "logistique": "RPLP + transport 5,15 % (min. 130 CHF par point de déchargement)",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne sur valeur nette matériel (plafonds par palier : 4k / 12k / 12k / 24k / 48k CHF)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1,
+      200001,
+      300001,
+      450001,
+      600001,
+      800001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 62,
+   "nom": "MAXIT AG (WEBER)",
+   "nfr": [
+    106372340
+   ],
+   "refContrat": "Client 117318",
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "MORTIERS / BETONS SECS",
+   "format": "Document Maxit",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": "2% 30 JOURS - 60 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-02-02",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Conditions annuelles 2026, mises à jour au 01.09.2026 ; CA 2025 = bétons/mortiers 103 801 + crépis 15 613 + Marmoran 5 033",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 63,
+   "nom": "MÜLLER-STEINAG ELEMENT AG",
+   "nfr": [
+    840875
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "PREFABRIQUES BETON",
+   "format": "Mail Müller-Steinag",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, accord oral 2 % (ristourne 2025 facturée le 28.07.2026) ; le fournisseur veut redéfinir les conditions",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne sur CA net (transport inclus), facturée par Induni",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 64,
+   "nom": "NIVELTEC SA",
+   "nfr": [
+    431944
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "TOPOGRAPHIE / INSTRUMENTS",
+   "format": "Mail NivelTec",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2025-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier accord : bonus 2025 (mail S. Viret) ; votre liste indique 3 % sur CA 2022",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Bonus sur CA",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      50000,
+      90000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 65,
+   "nom": "NOVAKORP (TAMMET SYSTEMS)",
+   "nfr": [
+    11365
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": "Mail Tammet",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": 2018,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : RFA 5 % acceptée en 2018",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "RFA sur CA annuel, facturée par Induni",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 66,
+   "nom": "NOVELCOUPE",
+   "nfr": [
+    614020
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 67,
+   "nom": "PFEFFERLE",
+   "nfr": [
+    207908
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "OUTILLAGE",
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 68,
+   "nom": "PRO BETON SA",
+   "nfr": [
+    145739
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "BETON",
+   "format": "Document Pro Béton",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30 JOURS (sans escompte)",
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "30 novembre (1 mois avant la fin de l’année)",
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "BFA à reconduction tacite ; marché annuel 2026 pour chantiers sans conditions",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA hors consortiums ; versement en février N+1 sur facture Induni",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000,
+      500001,
+      750001,
+      1000001,
+      1250001,
+      1500001,
+      2000001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      1.75
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 69,
+   "nom": "PROBST BETONTECHNIK AG",
+   "nfr": [
+    159138
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MATERIEL BETON",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : mails 2017",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 70,
+   "nom": "PROBST MAVEG SA",
+   "nfr": [
+    441575
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MACHINES / LOCATION / REPARATIONS",
+   "format": "Accord-cadre Probst Maveg",
+   "typeAccord": "Contrat cadre Induni",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "Préavis 3 mois avant la fin de l’année civile",
+   "debut": "2019-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Accord-cadre 2019 à reconduction tacite",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA total (ventes, locations, réparations, pièces, transports), consortiums exclus",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      500001,
+      1000001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 71,
+   "nom": "PROMERKA SA",
+   "nfr": [
+    856863
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MOBILIER / AGENCEMENT",
+   "format": "Document Promerka",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2023-03-08",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2023-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernières conditions signées : 2023 (rabais 15 % sur liste brute)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA HT après remises, hors transport/montage",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      75001,
+      100001,
+      150001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2,
+      4,
+      6
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 72,
+   "nom": "RAMAT SARL",
+   "nfr": [
+    704358
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": "Mail Ramat",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2020-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, dernier document : accord par mail du 25.02.2020 (« à partir de 2020 »)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne annuelle",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      200000,
+      350000,
+      500000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 73,
+   "nom": "REDROK",
+   "nfr": [
+    452642739
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": null,
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 74,
+   "nom": "REMATEC SA",
+   "nfr": [
+    157771
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "JOINTS / ETANCHEITE",
+   "format": "Listes de prix Rematec",
+   "typeAccord": "Liste prix ou rabais non négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-04-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Listes de prix publiques (Domo 01.04.2026, Curaflex/Curaflam 2025, UGA 2024)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 75,
+   "nom": "RIMEBAT SA",
+   "nfr": [
+    507183
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ETANCHEITE / ACCESSOIRES COFFRAGE",
+   "format": "Document Rimebat",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "30-60 JOURS NET",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-05-19",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Offre de prix 2026 (fourniture/pose et matériel)",
+   "lien": "M-files",
+   "logistique": "Transport 4 % du montant, min. 105 CHF",
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Ristourne si paiement entre 70 et 74 jours max.",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 76,
+   "nom": "SACAC AG",
+   "nfr": [
+    106991
+   ],
+   "refContrat": null,
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "PREFABRIQUES BETON",
+   "format": "Convention cadre SACAC",
+   "typeAccord": "Contrat cadre Induni",
+   "paiement": "60 JOURS",
+   "reconduction": "oui",
+   "denonciation": null,
+   "denonciationTexte": "Préavis 3 mois pour la fin de l’année",
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Convention cadre réexaminée chaque année ; offres en prix nets",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA annuel net transport inclus, consortiums au prorata (palier 750 k–1 MCHF non précisé)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      0,
+      500001,
+      1000000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      1.25,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 77,
+   "nom": "SCHÖCK BAUTEILE AG",
+   "nfr": [
+    104051
+   ],
+   "refContrat": "Client 1012464",
+   "acheteur": "Nina HEIDER",
+   "acheteurCode": "NH",
+   "famille": "RUPTEURS DE PONTS THERMIQUES",
+   "format": "Convention Schöck",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA net hors logistique, factures payées",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      100000,
+      150000,
+      200000,
+      250000,
+      300000,
+      350000,
+      400000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      2,
+      3,
+      3.5,
+      4,
+      4.5,
+      5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 78,
+   "nom": "SIKA SCHWEIZ AG",
+   "nfr": [
+    232631,
+    479536,
+    579005,
+    116323165,
+    171100785
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "CHIMIE CONSTRUCTION / ADJUVANTS",
+   "format": "Document Sika",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "Facturation via HGC",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2025-12-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-11-30",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Prix annuels 2026 (offre 05.12.2025, MAJ 01.10.2026) ; Sika prend en charge 50 % des majorations matières 2026 pour les chantiers débutés en 2025 (NC globale, lettre 17.06.2026)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Convention 2026/2027, période déc.–nov. ; hors toiture, PCI, Thomsit, outils (taux lus par OCR, à vérifier)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      300000,
+      400000,
+      600000,
+      800000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      3,
+      4,
+      5,
+      8
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 79,
+   "nom": "SONEPAR SUISSE AG",
+   "nfr": [
+    106829003
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "ELECTRICITE",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : document 2024",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 80,
+   "nom": "SOREVAL SA",
+   "nfr": [
+    878385
+   ],
+   "refContrat": null,
+   "acheteur": "Pierre Olivier MONTAUT",
+   "acheteurCode": "POM",
+   "famille": "MATERIAUX / DECHARGES / BETON",
+   "format": "Document Soreval",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Liste de prix 2026 pour chantiers courants",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA total (matériaux, décharges, bétons, transports)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      750000,
+      1000000,
+      1500000,
+      2000000,
+      2500000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1.5,
+      2.5,
+      3.5,
+      4,
+      5
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 81,
+   "nom": "SWISSPOR ROMANDIE SA",
+   "nfr": [
+    143222
+   ],
+   "refContrat": "Client 102061",
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ISOLATION",
+   "format": "Document Swisspor",
+   "typeAccord": "Accord BFA-Liste de prix rabais négocié fournisseur",
+   "paiement": "Facturation via marchands",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Listes de prix nets mises à jour en 2026 (SUP matières en sus)",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA commandé chez Swisspor quel que soit le marchand, hors SUP",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      1,
+      250000,
+      500000
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      0.5,
+      1.5,
+      2
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 82,
+   "nom": "TECHNIDALLE SARL",
+   "nfr": [
+    935977
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "TALOCHAGE / LISSAGE DALLES",
+   "format": "Offre Technidalle",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Grille tarifaire Induni Genève 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 83,
+   "nom": "TINGUELY SERVICE DE VOIRIE SA",
+   "nfr": [
+    200553
+   ],
+   "refContrat": null,
+   "acheteur": null,
+   "acheteurCode": null,
+   "famille": "ASSAINISSEMENT / BALAYAGE",
+   "format": "Liste de prix Tinguely",
+   "typeAccord": "Liste prix ou rabais non négocié",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 84,
+   "nom": "TOITOI",
+   "nfr": [
+    101573055
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "SANITAIRES DE CHANTIER",
+   "format": null,
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun document dans les dossiers transmis",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": true,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 85,
+   "nom": "TOPNET SA",
+   "nfr": [
+    393046
+   ],
+   "refContrat": null,
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "NETTOYAGE LOCAUX",
+   "format": "Contrat de services Topnet",
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": "Mensuel, 1er jour ouvrable",
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-02-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2027-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "Contrat 2026-2027 : CHF 5'004.46 HT/mois (siège Petit-Lancy) + avenants consommables et dépôt",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": false,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 86,
+   "nom": "VISTONA EXPERTS AG",
+   "nfr": [
+    287791037
+   ],
+   "refContrat": null,
+   "acheteur": "Emilie BARANSKI",
+   "acheteurCode": "EB",
+   "famille": "ETANCHEITE (WATERPROOFING)",
+   "format": "Mail Vistona",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": "2026-01-01",
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": "2026-12-31",
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "Proposition du fournisseur (mail G. Diserens, août 2026) – accord écrit à confirmer",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "CA annuel (Vistona + Waprotec)",
+     "uniteSeuil": "CHF",
+     "seuils": [
+      250000,
+      500000,
+      650000,
+      800001
+     ],
+     "uniteTaux": "%",
+     "taux": [
+      1,
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 87,
+   "nom": "VOLARE (EX BP / OEL-POOL)",
+   "nfr": [
+    225845090
+   ],
+   "refContrat": "Comptes 167190 / 430856",
+   "acheteur": "Aurélien DONDELET",
+   "acheteurCode": "AD",
+   "famille": "CARBURANT",
+   "format": "Document BP / Oel-Pool",
+   "typeAccord": "Accord de BFA",
+   "paiement": null,
+   "reconduction": "non",
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": true,
+   "remarques": "À vérifier – fournisseur de votre liste, pas de contrat dans le dossier ; ristournes 2023 et 2024 versées, statistiques 2025 reçues en mars 2026",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [
+    {
+     "remarque": "Remise sur litres pris en stations BP",
+     "uniteSeuil": "L",
+     "seuils": [
+      1
+     ],
+     "uniteTaux": "Cts/l",
+     "taux": [
+      6
+     ]
+    }
+   ],
+   "partageAvec": null
+  },
+  {
+   "id": 88,
+   "nom": "WACKER NEUSON AG",
+   "nfr": [
+    418675
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "MACHINES",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : convention 2017",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  },
+  {
+   "id": 89,
+   "nom": "WOLFFKRAN SCHWEIZ AG",
+   "nfr": [
+    464681
+   ],
+   "refContrat": null,
+   "acheteur": "Nicolas GUERY",
+   "acheteurCode": "NG",
+   "famille": "GRUES",
+   "format": null,
+   "typeAccord": "Liste prix ou rabais négocié",
+   "paiement": null,
+   "reconduction": null,
+   "denonciation": null,
+   "denonciationTexte": null,
+   "debut": null,
+   "debutAnnee": null,
+   "debutTexte": null,
+   "fin": null,
+   "finAnnee": null,
+   "finTexte": null,
+   "bfa": false,
+   "remarques": "À vérifier – fournisseur de votre liste, aucun accord 2026, dernier document : contrat 2021-2022",
+   "lien": "M-files",
+   "logistique": null,
+   "noteExploitation": null,
+   "aVerifier": true,
+   "sansDocument": false,
+   "lignesBfa": [],
+   "partageAvec": null
+  }
+ ]
+}
