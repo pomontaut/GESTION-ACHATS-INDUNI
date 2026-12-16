@@ -48,6 +48,17 @@ const VIEW_LABELS: Record<View, string> = {
   admin: 'Administration',
 }
 
+/** Accès libre (sans compte) : seulement la section « Évaluation » en lecture seule (vue d'ensemble, secteurs,
+ * comparaison, zoom évaluation, blacklist). Tout le reste (dépense, formulaire, envoi, administration) demande un compte. */
+const PROFIL_PUBLIC: Profile = {
+  id: 'public', email: '', fullName: '', isAdmin: false,
+  canViewOverview: true, canViewSecteur: true, canViewComparaison: true, canViewBlacklist: true, canViewZoomEvaluation: true,
+  canViewDepense: false, canViewConsortium: false, canViewFormulaire: false, canViewChantiers: false, canViewSynthese: false,
+  canViewAnalyseFournisseurs: false, canViewPaiement: false, canViewRequete: false, canViewContrats: false,
+  canViewZoomFournisseur: false, canViewBfa: false, canViewEnvoiEvaluations: false, canViewSeanceLancement: false,
+  canViewFournisseurs: false, createdAt: '',
+}
+
 /** Lien d'évaluation envoyé à un conducteur de travaux (?eval=<jeton>) : page publique, sans compte ni connexion. */
 export default function App() {
   const token = new URLSearchParams(window.location.search).get('eval')
@@ -63,6 +74,7 @@ function AppConnectee() {
   const [profileError, setProfileError] = useState<string | null>(null)
   const [view, setView] = useState<View | null>(null)
   const [openDossierId, setOpenDossierId] = useState<string | null>(null)
+  const [showLogin, setShowLogin] = useState(false)
 
   useEffect(() => {
     if (!isSupabaseConfigured) {
@@ -139,7 +151,15 @@ function AppConnectee() {
       <header className="bg-gradient-to-r from-brand-from to-brand-to text-white px-6 py-5">
         {/* Titre temporairement renommé (bascule prévue plus tard vers "SLA — Séance de lancement achats") */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
-          <h1 className="text-2xl font-bold">Dashboard Achat</h1>
+          <div className="flex items-center gap-4">
+            <img src="/logo-induni-blanc.svg" alt="INDUNI" className="h-10 w-auto" />
+            <h1 className="text-2xl font-bold">Dashboard Achat</h1>
+          </div>
+          {!session && !sessionLoading && isSupabaseConfigured && (
+            <button className="text-sm text-white/90 hover:text-white underline" onClick={() => setShowLogin(!showLogin)}>
+              {showLogin ? "← Retour à l'évaluation" : 'Se connecter'}
+            </button>
+          )}
           {session && (
             <div className="flex items-center gap-3 text-sm text-white/90">
               <span>{profile?.fullName || session.user.email}</span>
@@ -179,7 +199,7 @@ function AppConnectee() {
       ) : sessionLoading ? (
         <p className="text-sm text-slate-500 text-center mt-10">Chargement…</p>
       ) : !session ? (
-        <LoginScreen />
+        showLogin ? <LoginScreen /> : <EvaluationDashboard key="public" profile={PROFIL_PUBLIC} section="evaluation" />
       ) : session.user.user_metadata?.must_change_password ? (
         <ChangePasswordScreen email={session.user.email ?? ''} onDone={() => getSession().then(setSession)} />
       ) : profileError ? (

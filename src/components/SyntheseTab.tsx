@@ -129,7 +129,7 @@ export default function SyntheseTab({ onZoom, onOuvrirContrats }: { onZoom?: (no
       return par.map((v, i) => (i <= limite ? (c += v) : null))
     }
     return [
-      { label: `${an}${partielle ? ' (en cours)' : ''}`, valeurs: serie(an, moisMax), couleur: '#4f46e5' },
+      { label: `${an}${partielle ? ' (en cours)' : ''}`, valeurs: serie(an, moisMax), couleur: '#0039A6' },
       { label: an1, valeurs: serie(an1, 11), couleur: '#f59e0b' },
       { label: an2, valeurs: serie(an2, 11), couleur: '#94a3b8' },
     ].filter((s) => s.valeurs.some((v) => v != null && v !== 0))

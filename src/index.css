@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 body {
-  @apply bg-slate-100 text-slate-900;
+  @apply bg-white text-slate-900;
 }
 
 .card {
-  @apply bg-white rounded-xl border border-slate-200 p-6 shadow-sm;
+  @apply bg-white rounded-xl border border-[#CBDAEC] p-6;
 }
 
 .btn {

@@ -10,7 +10,7 @@ const STATUS_COLORS = {
   good: '#16a34a',
   warning: '#d97706',
   critical: '#dc2626',
-  neutral: '#4f46e5',
+  neutral: '#0039A6',
 }
 
 function colorFor(value: number, max: number): string {

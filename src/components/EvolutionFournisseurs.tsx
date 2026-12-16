@@ -104,7 +104,7 @@ export default function EvolutionFournisseurs() {
   if (!data) return null
   return (
     <div className="grid lg:grid-cols-2 gap-4">
-      <Courbe titre="Évolution du nombre de fournisseurs actifs" points={data.actifs} format={(v) => Math.round(v).toLocaleString('fr-CH')} couleur="#4f46e5" />
+      <Courbe titre="Évolution du nombre de fournisseurs actifs" points={data.actifs} format={(v) => Math.round(v).toLocaleString('fr-CH')} couleur="#0039A6" />
       <Courbe titre="Évolution du taux de renouvellement" points={data.taux} format={(v) => `${v.toLocaleString('fr-CH', { maximumFractionDigits: 1 })} %`} enPoints couleur="#0d9488" />
     </div>
   )

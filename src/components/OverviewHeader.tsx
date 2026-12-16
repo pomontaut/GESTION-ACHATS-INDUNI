@@ -188,7 +188,7 @@ export default function OverviewHeader({
                   className="px-3 py-1 rounded-lg text-sm font-medium border transition-colors"
                   style={
                     actif
-                      ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' }
+                      ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' }
                       : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }
                   }
                   onClick={() => onChange({ ...filters, anneeMin: a, anneeMax: a })}

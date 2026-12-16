@@ -1,5 +1,5 @@
 export const SECTEUR_COLORS: Record<string, string> = {
-  GC: '#4f46e5',
+  GC: '#0039A6',
   'BAT GE': '#0d9488',
   'BAT VD': '#d97706',
   'EG GE/VD': '#be185d',
@@ -31,7 +31,7 @@ export const STATUS = {
   good: '#16a34a',
   warning: '#d97706',
   critical: '#dc2626',
-  neutral: '#4f46e5',
+  neutral: '#0039A6',
 }
 
 export function noteColor(note: number): string {

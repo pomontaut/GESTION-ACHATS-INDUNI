@@ -1,6 +1,6 @@
 // Petits graphiques SVG / CSS pour l'onglet Chantiers (sans dépendance externe).
 
-const COULEURS = ['#4f46e5', '#0d9488', '#d97706', '#be185d', '#7c3aed', '#0ea5e9', '#84cc16', '#e11d48', '#14b8a6', '#f59e0b', '#64748b', '#a855f7']
+const COULEURS = ['#0039A6', '#0d9488', '#d97706', '#be185d', '#7c3aed', '#0ea5e9', '#84cc16', '#e11d48', '#14b8a6', '#f59e0b', '#64748b', '#a855f7']
 export const couleurN = (i: number) => COULEURS[i % COULEURS.length]
 
 const fmt = (v: number) => Math.round(v).toLocaleString('fr-CH')
@@ -78,7 +78,7 @@ export function MoisChart({
               onClick={() => toggle(s2.cle)}
               title={isolee ? (actif ? 'Revenir à toutes les années' : `Voir ${s2.label}`) : `Zoomer sur ${s2.label}`}
               className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5"
-              style={{ borderColor: actif ? couleurN(k) : '#e2e8f0', backgroundColor: actif ? '#eef2ff' : 'white', opacity: isolee && !actif ? 0.5 : 1 }}
+              style={{ borderColor: actif ? couleurN(k) : '#e2e8f0', backgroundColor: actif ? '#E7ECF4' : 'white', opacity: isolee && !actif ? 0.5 : 1 }}
             >
               <span className="inline-block w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: couleurN(k) }} />
               {s2.label}
@@ -131,7 +131,7 @@ export function ParetoChart({ valeurs, maxBarres = 80 }: { valeurs: number[]; ma
           </text>
         ))}
         {shown.map((v, i) => (
-          <rect key={i} x={P.l + bw * i + 0.5} y={yb(v)} width={Math.max(1, bw - 1)} height={P.t + ih - yb(v)} fill={i < c80 ? '#4f46e5' : '#c7d2fe'}>
+          <rect key={i} x={P.l + bw * i + 0.5} y={yb(v)} width={Math.max(1, bw - 1)} height={P.t + ih - yb(v)} fill={i < c80 ? '#0039A6' : '#CBDAEC'}>
             <title>{`#${i + 1} : ${fmt(v)} CHF`}</title>
           </rect>
         ))}
@@ -149,7 +149,7 @@ export function ParetoChart({ valeurs, maxBarres = 80 }: { valeurs: number[]; ma
 }
 
 /** Liste de barres horizontales (libellé, barre proportionnelle, montant, %). */
-export function BarresH({ lignes, couleur = '#4f46e5' }: { lignes: { label: string; valeur: number; pct?: number | null }[]; couleur?: string }) {
+export function BarresH({ lignes, couleur = '#0039A6' }: { lignes: { label: string; valeur: number; pct?: number | null }[]; couleur?: string }) {
   const max = Math.max(1, ...lignes.map((l) => Math.abs(l.valeur)))
   return (
     <div className="space-y-1.5">
@@ -321,7 +321,7 @@ export function EvolutionChart({ points }: { points: { annee: string; valeur: nu
         const couleur = pctPrev == null ? '#94a3b8' : pctPrev >= 100 ? '#16a34a' : '#dc2626'
         return (
           <g key={p.annee}>
-            <rect x={cx(i) - bw / 2} y={y(p.valeur)} width={bw} height={P.t + ih - y(p.valeur)} fill={p.partielle ? '#a5b4fc' : '#4f46e5'} rx={2}>
+            <rect x={cx(i) - bw / 2} y={y(p.valeur)} width={bw} height={P.t + ih - y(p.valeur)} fill={p.partielle ? '#8AB1DD' : '#0039A6'} rx={2}>
               <title>{`${p.annee}${p.partielle ? ' (partielle)' : ''} : ${fmt(p.valeur)} CHF HT`}</title>
             </rect>
             <text x={cx(i)} y={y(p.valeur) - 28} textAnchor="middle" fontSize={11} fontWeight={600} fill="#1e293b">

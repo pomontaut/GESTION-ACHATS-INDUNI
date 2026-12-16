@@ -564,7 +564,7 @@ export default function ChantiersTab({ onZoom }: { onZoom?: (nom: string) => voi
               <button
                 key={v}
                 className="px-2 py-0.5 rounded-full text-xs font-medium border"
-                style={vueFourn === v ? { backgroundColor: '#4f46e5', borderColor: '#4f46e5', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }}
+                style={vueFourn === v ? { backgroundColor: '#0039A6', borderColor: '#0039A6', color: 'white' } : { backgroundColor: 'white', borderColor: '#e2e8f0', color: '#475569' }}
                 onClick={() => setVueFourn(v)}
               >
                 {v === 'annee' ? 'Par année' : 'Par trimestre'}
