@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { sansNoms } from '../lib/remarques'
 import type { BlacklistEntry, EvalRecord, GlobalFilters, SecteurKpis, SecteurStat } from '../data/evaluationsHistorique'
 import type { Profile } from '../types'
 import type { SectionKey, SousSectionView } from '../data/permissions'
@@ -395,8 +396,8 @@ function SecteurTab({
                         {fmtNote(r.note!)} / 4
                       </td>
                       <td className="py-1.5 pr-2">{r.nbEvaluateurs ?? '—'}</td>
-                      <td className="py-1.5 pr-2 text-slate-500 max-w-xs truncate" title={r.remarques}>
-                        {r.remarques}
+                      <td className="py-1.5 pr-2 text-slate-500 max-w-xs truncate" title={sansNoms(r.remarques)}>
+                        {sansNoms(r.remarques)}
                       </td>
                     </tr>
                   ))}

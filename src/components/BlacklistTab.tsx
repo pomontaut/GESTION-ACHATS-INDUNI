@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { sansNoms } from '../lib/remarques'
 import type { BlacklistEntry, EvalRecord } from '../data/evaluationsHistorique'
 import { normalizeType, supplierClassifications, supplierHistoryFuzzy } from '../data/evaluationsHistorique'
 import { secteurColor, noteColor } from '../data/palette'
@@ -45,7 +46,7 @@ function EntryCard({ entry, all, onZoom }: { entry: BlacklistEntry; all: EvalRec
             <ul className="space-y-1 text-sm text-slate-600 list-disc list-inside">
               {entry.remarques.map((r, i) => (
                 <li key={i} className="whitespace-pre-line">
-                  {r}
+                  {sansNoms(r)}
                 </li>
               ))}
             </ul>
