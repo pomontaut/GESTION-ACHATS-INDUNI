@@ -367,6 +367,7 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
 
       <SyntheseEnvoiEvaluations
         evaluations={evsAnnee}
+        invitations={duneAnnee}
         annee={anneeSuivi}
         depenseEvaluee={Object.values(depenses).reduce((s, v) => s + v, 0)}
         nbEnvois={duneAnnee.length}

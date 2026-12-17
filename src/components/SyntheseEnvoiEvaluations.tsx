@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { EvaluationFormulaire } from '../types'
-import { LIBELLES_MOIS } from '../data/invitationsEvaluation'
+import { LIBELLES_MOIS, type Invitation } from '../data/invitationsEvaluation'
 import { dateFichier, exportXlsx } from '../lib/exportExcel'
 
 // Synthèse des évaluations envoyées par lien (année comptabilisée choisie) : indicateurs, synthèse mensuelle,
@@ -64,7 +64,55 @@ function Classement({ titre, lignes, bon }: { titre: string; lignes: Ligne[]; bo
   )
 }
 
-export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEvaluee, nbEnvois, nbTermines }: {
+const PAUSE_MAX_MIN = 30
+/** Durée lisible à partir de minutes. */
+function dureeTxt(min: number | null): string {
+  if (min == null) return '—'
+  if (min < 1) return '< 1 min'
+  if (min < 90) return `${Math.round(min)} min`
+  if (min < 48 * 60) return `${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, '0')}`
+  return `${Math.round(min / 1440)} j`
+}
+const mediane = (l: number[]) => {
+  if (!l.length) return null
+  const t = [...l].sort((a, b) => a - b)
+  const m = Math.floor(t.length / 2)
+  return t.length % 2 ? t[m] : (t[m - 1] + t[m]) / 2
+}
+
+interface Duree {
+  inv: Invitation
+  nbEval: number
+  ouverture: number | null // envoi → 1re ouverture (min)
+  total: number | null // 1re ouverture → fin (min, pauses comprises)
+  actif: number | null // temps de saisie estimé (min)
+}
+
+/** Durées par envoi : seules les évaluations terminées ont une durée de réalisation. */
+function calculDurees(invitations: Invitation[], evs: EvaluationFormulaire[]): Duree[] {
+  const min = (a: string, b: string) => (new Date(b).getTime() - new Date(a).getTime()) / 60000
+  return invitations.map((inv) => {
+    const mes = evs.filter((e) => e.invitationId === inv.id)
+    const debut = inv.startedAt
+    const fin = inv.completedAt
+    const ouverture = debut ? Math.max(0, min(inv.sentAt ?? inv.createdAt, debut)) : null
+    const total = debut && fin ? Math.max(0, min(debut, fin)) : null
+    let actif: number | null = null
+    if (debut && fin) {
+      const pts = [debut, ...mes.map((e) => e.createdAt), fin].map((d) => new Date(d).getTime()).sort((a, b) => a - b)
+      let s = 0
+      for (let i = 1; i < pts.length; i++) {
+        const g = (pts[i] - pts[i - 1]) / 60000
+        if (g <= PAUSE_MAX_MIN) s += g
+      }
+      actif = s
+    }
+    return { inv, nbEval: mes.length, ouverture, total, actif }
+  })
+}
+
+export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEvaluee, nbEnvois, nbTermines, invitations }: {
+  invitations: Invitation[]
   evaluations: EvaluationFormulaire[]
   annee: number
   depenseEvaluee: number
@@ -135,6 +183,17 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
   const chCourant = chantiers.find((c) => c.cle === chSel) ?? chantiers[0]
   const lignesChantier = useMemo(() => (chCourant ? parFournisseur(chCourant.l) : []), [chCourant])
 
+  // ---- Durées de réalisation ---------------------------------------------------------------------------------
+  const durees = useMemo(() => calculDurees(invitations, evs), [invitations, evs])
+  const terminees = durees.filter((d) => d.total != null)
+  const statsDuree = useMemo(() => {
+    const tot = terminees.map((d) => d.total as number)
+    const act = terminees.map((d) => d.actif as number)
+    const par = terminees.filter((d) => d.nbEval > 0).map((d) => (d.actif as number) / d.nbEval)
+    const ouv = durees.filter((d) => d.ouverture != null).map((d) => d.ouverture as number)
+    return { moyTot: moy(tot), medTot: mediane(tot), moyAct: moy(act), medAct: mediane(act), parFourn: moy(par), moyOuv: moy(ouv), medOuv: mediane(ouv) }
+  }, [terminees, durees])
+
   // ---- Cumul tous chantiers de l'année -----------------------------------------------------------------------
   const cumul = useMemo(() => parFournisseur(evs), [evs])
 
@@ -145,10 +204,17 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
     for (const c of chantiers) for (const l of parFournisseur(c.l).sort((a, b) => b.note - a.note)) feuilleCh.push([c.nom, l.nom, l.nb, Math.round(l.note * 100) / 100])
     const feuilleCum: (string | number)[][] = [['Fournisseur', 'Évaluations', 'Chantiers', 'Note moyenne /4']]
     for (const l of [...cumul].sort((a, b) => b.note - a.note)) feuilleCum.push([l.nom, l.nb, l.chantiers, Math.round(l.note * 100) / 100])
+    const feuilleDuree: (string | number)[][] = [['Chantier', 'Évaluateur', 'Statut', 'Envoyé le', 'Ouvert le', 'Terminé le', 'Délai envoi → ouverture (min)', 'Durée ouverture → fin (min)', 'Temps de saisie estimé (min)', 'Fournisseurs évalués']]
+    for (const d of durees) {
+      const r = (v: number | null) => (v == null ? '' : Math.round(v))
+      const dt = (v: string | null) => (v ? new Date(v).toLocaleString('fr-CH') : '')
+      feuilleDuree.push([`${d.inv.numeroChantier} ${d.inv.nomChantier}`.trim(), d.inv.evaluateur, d.inv.statut, dt(d.inv.sentAt ?? d.inv.createdAt), dt(d.inv.startedAt), dt(d.inv.completedAt), r(d.ouverture), r(d.total), r(d.actif), d.nbEval])
+    }
     await exportXlsx(`synthese_evaluations_envoyees_${annee}_${dateFichier()}`, [
       { nom: 'Mensuel', lignes: feuilleMois },
       { nom: 'Par chantier', lignes: feuilleCh },
       { nom: `Cumul ${annee}`, lignes: feuilleCum },
+      { nom: 'Durées', lignes: feuilleDuree },
     ])
   }
 
@@ -245,6 +311,51 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
           <Classement titre="Meilleures notations" lignes={meilleurs(lignesChantier)} bon />
           <Classement titre="Moins bonnes notations" lignes={moinsBons(lignesChantier)} bon={false} />
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <div className="text-xs uppercase text-slate-500">Temps passé pour réaliser l’évaluation ({terminees.length} terminée(s))</div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { t: 'Temps de saisie estimé', v: dureeTxt(statsDuree.moyAct), s: `moyenne par évaluation · médiane ${dureeTxt(statsDuree.medAct)}` },
+            { t: 'Par fournisseur évalué', v: dureeTxt(statsDuree.parFourn), s: 'temps de saisie ÷ nb de fournisseurs' },
+            { t: 'Ouverture → fin', v: dureeTxt(statsDuree.moyTot), s: `pauses comprises · médiane ${dureeTxt(statsDuree.medTot)}` },
+            { t: 'Envoi → ouverture', v: dureeTxt(statsDuree.moyOuv), s: `délai avant de commencer · médiane ${dureeTxt(statsDuree.medOuv)}` },
+          ].map((x) => (
+            <div key={x.t} className="rounded-lg border border-slate-200 p-3">
+              <div className="text-xs uppercase text-slate-500">{x.t}</div>
+              <div className="text-2xl font-semibold tabular-nums">{x.v}</div>
+              <div className="text-[10px] text-slate-400">{x.s}</div>
+            </div>
+          ))}
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
+                <th className="py-2 pr-3">Chantier</th>
+                <th className="py-2 pr-3">Évaluateur</th>
+                <th className="py-2 pr-3 text-right">Fournisseurs</th>
+                <th className="py-2 pr-3 text-right">Saisie estimée</th>
+                <th className="py-2 pr-3 text-right">Ouverture → fin</th>
+                <th className="py-2 text-right">Envoi → ouverture</th>
+              </tr>
+            </thead>
+            <tbody>
+              {durees.map((d) => (
+                <tr key={d.inv.id} className="border-b border-slate-100">
+                  <td className="py-1.5 pr-3">{d.inv.numeroChantier ? d.inv.numeroChantier + ' — ' : ''}{d.inv.nomChantier}</td>
+                  <td className="py-1.5 pr-3">{d.inv.evaluateur}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums">{d.nbEval}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums">{d.inv.statut === 'termine' ? dureeTxt(d.actif) : <span className="text-slate-400">en cours</span>}</td>
+                  <td className="py-1.5 pr-3 text-right tabular-nums">{d.inv.statut === 'termine' ? dureeTxt(d.total) : <span className="text-slate-400">en cours</span>}</td>
+                  <td className="py-1.5 text-right tabular-nums">{dureeTxt(d.ouverture)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[10px] text-slate-400">Temps de saisie estimé = temps entre l’ouverture, chaque enregistrement et la fin, en ignorant les arrêts de plus de {PAUSE_MAX_MIN} min (pauses). Seules les évaluations terminées ont une durée.</p>
       </div>
 
       <div className="space-y-2">
