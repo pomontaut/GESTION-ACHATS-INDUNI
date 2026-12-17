@@ -27,8 +27,8 @@ export function useFiltresSpend(): FiltresSpend | null {
   return useContext(Ctx)
 }
 
-export function FiltresSpendProvider({ children }: { children: React.ReactNode }) {
-  const [entite, setEntite] = useState('')
+export function FiltresSpendProvider({ children, entiteInitiale = '' }: { children: React.ReactNode; entiteInitiale?: string }) {
+  const [entite, setEntite] = useState(entiteInitiale)
   const [choix, setChoix] = useState<string | null>(null) // null = année en cours
   const [annees, setAnnees] = useState<string[]>([])
   const [entites, setEntites] = useState<string[]>([])

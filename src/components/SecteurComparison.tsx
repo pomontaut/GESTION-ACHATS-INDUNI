@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { EvalRecord, SecteurStat } from '../data/evaluationsHistorique'
-import { SECTEURS, anneesDisponibles, compareCells, computeKpis, findSecteurStat } from '../data/evaluationsHistorique'
+import { SECTEURS, anneesDisponibles, avecAnneeCourante, compareCells, computeKpis, findSecteurStat } from '../data/evaluationsHistorique'
 
 // Les 5 vraies entités du groupe — "Général" est une moyenne transversale calculée,
 // pas une entité à comparer au même titre que les autres.
@@ -194,7 +194,7 @@ export default function SecteurComparison({ all, secteurStats, annee }: { all: E
             ))}
           </select>
           <select className="input !w-28" value={anneeA} onChange={(e) => setAnneeA(Number(e.target.value))}>
-            {anneesSecteurUnique.map((a) => (
+            {avecAnneeCourante(anneesSecteurUnique).map((a) => (
               <option key={a} value={a}>
                 {a}
               </option>
@@ -202,7 +202,7 @@ export default function SecteurComparison({ all, secteurStats, annee }: { all: E
           </select>
           <span className="text-slate-400">vs</span>
           <select className="input !w-28" value={anneeB} onChange={(e) => setAnneeB(Number(e.target.value))}>
-            {anneesSecteurUnique.map((a) => (
+            {avecAnneeCourante(anneesSecteurUnique).map((a) => (
               <option key={a} value={a}>
                 {a}
               </option>
@@ -215,7 +215,7 @@ export default function SecteurComparison({ all, secteurStats, annee }: { all: E
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm text-slate-500">Année</span>
           <select className="input !w-28" value={anneeToutes} onChange={(e) => setAnneeToutes(Number(e.target.value))}>
-            {anneesToutes.map((a) => (
+            {avecAnneeCourante(anneesToutes).map((a) => (
               <option key={a} value={a}>
                 {a}
               </option>

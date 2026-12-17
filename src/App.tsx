@@ -73,6 +73,8 @@ function AppConnectee() {
   const [profileLoading, setProfileLoading] = useState(false)
   const [profileError, setProfileError] = useState<string | null>(null)
   const [view, setView] = useState<View | null>(null)
+  // Entité préréglée à l'ouverture de « Analyse Dépense » depuis la revue mensuelle (lien « Analyse de la dépense → »).
+  const [entiteDepense, setEntiteDepense] = useState('')
   const [openDossierId, setOpenDossierId] = useState<string | null>(null)
   const [showLogin, setShowLogin] = useState(false)
 
@@ -225,9 +227,19 @@ function AppConnectee() {
       ) : view === 'fournisseurs' ? (
         <FournisseursAnnuaire />
       ) : view === 'evaluation' || view === 'depense' ? (
-        <EvaluationDashboard key={view} profile={profile} section={view} />
+        <EvaluationDashboard key={`${view}-${entiteDepense}`} profile={profile} section={view} entiteInitiale={view === 'depense' ? entiteDepense : ''} />
       ) : view === 'envoi' ? (
-        <EnvoiEvaluationsTab profile={profile} />
+        <EnvoiEvaluationsTab
+          profile={profile}
+          onOuvrirDepense={
+            allowed.includes('depense')
+              ? (e) => {
+                  setEntiteDepense(e)
+                  setView('depense')
+                }
+              : undefined
+          }
+        />
       ) : view === 'formulaire' ? (
         <FormulaireEvaluationTab peutSupprimer={isAdminProfile(profile)} />
       ) : view === 'admin' ? (

@@ -17,6 +17,10 @@ import {
 } from '../data/invitationsEvaluation'
 import type { Invitation } from '../data/invitationsEvaluation'
 import SyntheseEnvoiEvaluations from './SyntheseEnvoiEvaluations'
+import SyntheseDepenseEntite from './SyntheseDepenseEntite'
+
+// Entités suivies à part dans la revue mensuelle (tableaux d'évaluation + synthèse de dépense HT, sans la part sous contrat BFA).
+const ENTITES_REVUE = ['BAT GE', 'BAT GE TRANSFO RENO']
 
 // Onglet « Envoi et suivi des évaluations » (comptes acheteurs) : envoi d'un lien d'évaluation pour UN chantier à un
 // conducteur de travaux (chantier, évaluateur, période et année imposés), puis suivi en temps réel (rafraîchi toutes les 20 s).
@@ -39,7 +43,7 @@ const STATUT_STYLE: Record<string, string> = {
   termine: 'bg-green-100 text-green-800',
 }
 
-export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
+export default function EnvoiEvaluationsTab({ profile, onOuvrirDepense }: { profile: Profile; onOuvrirDepense?: (entite: string) => void }) {
   const [invitations, setInvitations] = useState<Invitation[] | null>(null)
   const [evaluations, setEvaluations] = useState<EvaluationFormulaire[]>([])
   const [erreurListe, setErreurListe] = useState<string | null>(null)
@@ -360,6 +364,23 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
         nbEnvois={duneAnnee.length}
         nbTermines={duneAnnee.filter((i) => i.statut === 'termine').length}
       />
+
+      {ENTITES_REVUE.map((ent) => {
+        const inv = duneAnnee.filter((i) => i.entite === ent)
+        return (
+          <div key={ent} className="space-y-5">
+            <SyntheseDepenseEntite entite={ent} annee={anneeSuivi} onOuvrirDepense={onOuvrirDepense} />
+            <SyntheseEnvoiEvaluations
+              entite={ent}
+              evaluations={inv.flatMap((i) => parInvitation.get(i.id) ?? [])}
+              annee={anneeSuivi}
+              depenseEvaluee={inv.reduce((s, i) => s + (depenses[i.id] ?? 0), 0)}
+              nbEnvois={inv.length}
+              nbTermines={inv.filter((i) => i.statut === 'termine').length}
+            />
+          </div>
+        )
+      })}
     </div>
   )
 }
