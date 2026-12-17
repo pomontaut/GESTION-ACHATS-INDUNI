@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { chantierLabel, loadDepensesFournisseurs, loadDepensesGlobal } from '../data/depenses'
+import { loadDepensesFournisseurs, loadDepensesGlobal } from '../data/depenses'
 import { MOIS_COURTS, dernierMois, lignesSpend, totaux, variation } from '../data/spend'
 import type { LigneSpend } from '../data/spend'
 import { entiteLabel } from '../data/palette'
-import { Camembert, MoisChart } from './DepenseCharts'
 
 // Synthèse de dépense (HT) d'une entité pour la revue mensuelle des évaluations : lien avec l'Analyse de la dépense.
 // Année en cours comparée à l'année précédente à PÉRIODE ÉGALE (janv.→dernier mois disponible).
@@ -78,21 +77,17 @@ export default function SyntheseDepenseEntite({ entite, annee, onOuvrirDepense }
     const prev = base.filter((l) => l.annee === an1 && l.mois <= moisMax)
     const tc = totaux(cur)
     const tp = totaux(prev)
-    const parMois = (a: string) => MOIS_COURTS.map((_, i) => base.filter((l) => l.annee === a && l.mois === i).reduce((s, l) => s + l.montant, 0))
-    const mensuel = { cur: parMois(an), prev: parMois(an1) }
-    const parChantier = new Map<string, number>()
-    for (const l of cur) {
-      if (!l.chantier && !l.chantierNom) continue
-      const k = chantierLabel(l.chantier ?? '', l.chantierNom ?? null)
-      parChantier.set(k, (parChantier.get(k) ?? 0) + l.montant)
-    }
-    const chantiersTous = [...parChantier.entries()].filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])
+    const mensuel = MOIS_COURTS.slice(0, moisMax + 1).map((m, i) => ({
+      m,
+      cur: cur.filter((l) => l.mois === i).reduce((s, l) => s + l.montant, 0),
+      prev: prev.filter((l) => l.mois === i).reduce((s, l) => s + l.montant, 0),
+    }))
     return {
       libCur: partielle ? `janv.–${MOIS_COURTS[moisMax]} ${an}` : an,
       libPrev: partielle ? `janv.–${MOIS_COURTS[moisMax]} ${an1}` : an1,
       tc, tp, mensuel,
       fournisseurs: topPar(cur, prev, (l) => l.nom),
-      chantiersTous,
+      chantiers: topPar(cur, prev, (l) => (l.chantierNom ? (l.chantier ? `${l.chantier} — ${l.chantierNom}` : l.chantierNom) : l.chantier)),
     }
   }, [toutes, partielles, entite, an, an1])
 
@@ -100,8 +95,6 @@ export default function SyntheseDepenseEntite({ entite, annee, onOuvrirDepense }
   if (erreur) return <div className="card"><h3 className="font-semibold">{titre}</h3><p className="text-sm text-red-600 mt-1">{erreur}</p></div>
   if (!calc) return <div className="card"><h3 className="font-semibold">{titre}</h3><p className="text-sm text-slate-400 mt-1">Chargement de la dépense…</p></div>
   const { tc, tp } = calc
-  const totalCh = calc.chantiersTous.reduce((s, [, v]) => s + v, 0)
-  const pct1 = (v: number) => (totalCh > 0 ? ((v / totalCh) * 100).toLocaleString('fr-CH', { maximumFractionDigits: 1 }) : '0') + ' %'
   return (
     <div className="card space-y-4">
       <div className="flex items-center gap-3 flex-wrap">
@@ -121,67 +114,35 @@ export default function SyntheseDepenseEntite({ entite, annee, onOuvrirDepense }
             <Tuile t="Panier moyen" v={tc.factureMoyenne == null ? '—' : fmt(tc.factureMoyenne)} prev={`${calc.libPrev} : ${tp.factureMoyenne == null ? '—' : fmt(tp.factureMoyenne)}`} evo={tc.factureMoyenne != null && tp.factureMoyenne ? variation(tc.factureMoyenne, tp.factureMoyenne) : null} />
             <Tuile t="Fournisseurs actifs" v={fmt(tc.nbFournisseurs)} prev={`${calc.libPrev} : ${fmt(tp.nbFournisseurs)} · ${tc.n80} font 80 %`} evo={variation(tc.nbFournisseurs, tp.nbFournisseurs)} />
           </div>
-          <Top5 titre="Top 5 fournisseurs (période égale N-1 entre parenthèses)" lignes={calc.fournisseurs} />
-
+          <div className="grid md:grid-cols-2 gap-6">
+            <Top5 titre="Top 5 fournisseurs (période égale N-1 entre parenthèses)" lignes={calc.fournisseurs} />
+            <Top5 titre="Top 5 chantiers" lignes={calc.chantiers} />
+          </div>
           <div>
-            <div className="text-xs uppercase text-slate-500 mb-1">Par mois et par année (CHF HT)</div>
-            <MoisChart
-              mois={MOIS_COURTS.map((m) => m.replace('.', ''))}
-              series={[
-                { cle: an, label: `${an}${partielles.includes(an) ? ' (partielle)' : ''}`, valeurs: calc.mensuel.cur },
-                { cle: an1, label: an1, valeurs: calc.mensuel.prev },
-              ]}
-            />
-            <div className="overflow-x-auto mt-2">
-              <table className="w-full text-xs border-collapse">
+            <div className="text-xs uppercase text-slate-500 mb-1">Dépense mensuelle HT</div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse">
                 <thead>
-                  <tr className="text-xs uppercase text-slate-500 border-b border-slate-200">
-                    <th className="py-1.5 pr-2 text-left">Année</th>
-                    {MOIS_COURTS.map((m) => <th key={m} className="py-1.5 px-1 text-right">{m}</th>)}
-                    <th className="py-1.5 pl-2 text-right">Total</th>
+                  <tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
+                    <th className="py-2 pr-3">Mois</th>
+                    <th className="py-2 pr-3 text-right">{an}</th>
+                    <th className="py-2 pr-3 text-right">{an1}</th>
+                    <th className="py-2 text-right">Évolution</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[{ a: an, v: calc.mensuel.cur }, { a: an1, v: calc.mensuel.prev }].map(({ a, v }) => (
-                    <tr key={a} className="border-b border-slate-100">
-                      <td className="py-1.5 pr-2 font-semibold">{a}{partielles.includes(a) && <span className="text-[10px] text-slate-400"> (partielle)</span>}</td>
-                      {v.map((x, i) => <td key={i} className="py-1.5 px-1 text-right tabular-nums">{x ? fmt(x) : '—'}</td>)}
-                      <td className="py-1.5 pl-2 text-right tabular-nums font-semibold">{fmt(v.reduce((t, x) => t + x, 0))}</td>
+                  {calc.mensuel.map((x) => (
+                    <tr key={x.m} className="border-b border-slate-100">
+                      <td className="py-1.5 pr-3 capitalize">{x.m}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{fmt(x.cur)}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums text-slate-500">{fmt(x.prev)}</td>
+                      <td className={`py-1.5 text-right tabular-nums ${coul(variation(x.cur, x.prev))}`}>{pctTxt(variation(x.cur, x.prev))}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-[10px] text-slate-400 mt-1">Date de comptabilisation (COFI). Année en cours partielle : comparaison à période égale dans les tuiles ci-dessus.</p>
           </div>
-
-          <div>
-            <div className="text-xs uppercase text-slate-500 mb-1">Par chantier — {calc.libCur}</div>
-            {calc.chantiersTous.length === 0 ? (
-              <p className="text-sm text-slate-400">Aucune dépense rattachée à un chantier.</p>
-            ) : (
-              <div className="space-y-1">
-                {calc.chantiersTous.slice(0, 20).map(([nom, v]) => (
-                  <div key={nom} className="flex items-center gap-3 text-sm">
-                    <span className="w-56 truncate shrink-0" title={nom}>{nom}</span>
-                    <div className="flex-1 h-4 rounded bg-slate-100 overflow-hidden">
-                      <div className="h-full bg-teal-600 rounded" style={{ width: `${(v / calc.chantiersTous[0][1]) * 100}%` }} />
-                    </div>
-                    <span className="w-24 text-right tabular-nums">{fmt(v)}</span>
-                    <span className="w-14 text-right text-xs text-slate-400 tabular-nums">{pct1(v)}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-            <p className="text-[10px] text-slate-400 mt-1">{Math.min(20, calc.chantiersTous.length)} premiers chantiers sur {calc.chantiersTous.length}.</p>
-          </div>
-
-          {calc.chantiersTous.length > 0 && (
-            <div>
-              <div className="text-xs uppercase text-slate-500 mb-1">Dépense par chantier (Pareto 80 %)</div>
-              <Camembert lignes={calc.chantiersTous.map(([label, valeur]) => ({ label, valeur }))} />
-            </div>
-          )}
         </>
       )}
     </div>
