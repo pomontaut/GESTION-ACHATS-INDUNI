@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { FAMILLES_EVALUATION, criteresPourFamille, moyenneCriteres } from '../data/formulaireEvaluation'
+import { FAMILLES_EVALUATION, criteresPourFamille, criteresSousSeuil, erreurCommentaire, moyenneCriteres } from '../data/formulaireEvaluation'
 import { SEUIL_EVALUATION_CHF, depenseDuChantier, familleEvaluationProposee } from '../data/chantierDepense'
 import type { FournisseurChantier } from '../data/chantierDepense'
 import { libMois, lienAction, lienGet, lienSave } from '../data/invitationsEvaluation'
@@ -103,6 +103,8 @@ export default function EvaluationLienPage({ token }: { token: string }) {
     agir(async () => {
       if (!serie || !courant) return
       if (notes === 0) throw new Error('Notez au moins un critère, ou utilisez « Passer ce fournisseur ».')
+      const errCom = erreurCommentaire(criteres, remarques)
+      if (errCom) throw new Error(errCom)
       await lienSave(token, { famille, fournisseurId: courant.nfr > 0 ? courant.nfr : null, fournisseurNom: courant.nom, criteres, moyenne, remarques })
       const deja = [...evalues, norm(courant.nom)]
       setEvalues(deja)
@@ -225,8 +227,16 @@ export default function EvaluationLienPage({ token }: { token: string }) {
                 <strong>Moyenne :</strong> {moyenne ?? '—'} <span className="text-slate-500">{notes} / {criteresListe.length} critères notés</span>
               </div>
               <div>
-                <label className="text-sm font-medium">Remarques</label>
-                <textarea className="input mt-1" rows={3} value={remarques} onChange={(e) => setRemarques(e.target.value)} />
+                <label className="text-sm font-medium">
+                  Remarques{criteresSousSeuil(criteres).length > 0 && <span className="text-red-600"> * obligatoire (note ≤ 2)</span>}
+                </label>
+                <textarea
+                  className={`input mt-1 ${criteresSousSeuil(criteres).length > 0 && !remarques.trim() ? '!border-red-400' : ''}`}
+                  rows={3}
+                  value={remarques}
+                  placeholder={criteresSousSeuil(criteres).length > 0 ? 'Expliquez pourquoi : une note de 2 ou moins exige un commentaire.' : ''}
+                  onChange={(e) => setRemarques(e.target.value)}
+                />
               </div>
             </>
           )}

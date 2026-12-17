@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import type { EvaluationFormulaire, NewEvaluationFormulaire } from '../types'
-import { FAMILLES_EVALUATION, NOTE_OPTIONS, criteresPourFamille, moyenneCriteres } from '../data/formulaireEvaluation'
+import { FAMILLES_EVALUATION, NOTE_OPTIONS, criteresPourFamille, criteresSousSeuil, erreurCommentaire, moyenneCriteres } from '../data/formulaireEvaluation'
 import { createEvaluationFormulaire, deleteEvaluationFormulaire, listEvaluationsFormulaire, updateEvaluationFormulaire } from '../data/db'
 import { loadFournisseurs } from '../data/fournisseurs'
 import type { FournisseurChantier, PeriodeAnalyse } from '../data/chantierDepense'
@@ -196,6 +196,11 @@ export default function FormulaireEvaluationTab({ peutSupprimer = false }: { peu
     if (!serie) return
     const aDesNotes = Object.values(form.criteres).some((v) => v != null)
     if (!aDesNotes && !confirm('Aucune note saisie pour ce fournisseur. Passer au suivant sans l’enregistrer ?')) return
+    const errCom = aDesNotes ? erreurCommentaire(form.criteres, form.remarques) : null
+    if (errCom) {
+      setError(errCom)
+      return
+    }
     setSaving(true)
     setError(null)
     try {
@@ -312,6 +317,11 @@ export default function FormulaireEvaluationTab({ peutSupprimer = false }: { peu
   async function handleSubmit() {
     if (!form.fournisseurNom.trim()) {
       setError('Choisissez un fournisseur avant d’enregistrer.')
+      return
+    }
+    const errCom = erreurCommentaire(form.criteres, form.remarques)
+    if (errCom) {
+      setError(errCom)
       return
     }
     setSaving(true)
@@ -606,8 +616,15 @@ export default function FormulaireEvaluationTab({ peutSupprimer = false }: { peu
         </div>
 
         <div>
-          <label className="label">Remarques</label>
-          <textarea className="input min-h-[80px]" value={form.remarques} onChange={(e) => set('remarques', e.target.value)} />
+          <label className="label">
+            Remarques{criteresSousSeuil(form.criteres).length > 0 && <span className="text-red-600"> * obligatoire (note ≤ 2)</span>}
+          </label>
+          <textarea
+            className={`input min-h-[80px] ${criteresSousSeuil(form.criteres).length > 0 && !form.remarques.trim() ? '!border-red-400' : ''}`}
+            value={form.remarques}
+            placeholder={criteresSousSeuil(form.criteres).length > 0 ? 'Expliquez pourquoi : une note de 2 ou moins exige un commentaire.' : ''}
+            onChange={(e) => set('remarques', e.target.value)}
+          />
         </div>
 
         <div>

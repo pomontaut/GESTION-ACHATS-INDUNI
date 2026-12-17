@@ -66,6 +66,21 @@ export function criteresPourFamille(famille: string): string[] {
 /** Échelle de notation du modèle de référence : 0 (très mauvais) à 4 (très bon). */
 export const NOTE_OPTIONS = [0, 1, 2, 3, 4] as const
 
+/** Une note ≤ ce seuil rend le commentaire (remarques) OBLIGATOIRE (demande du propriétaire, 17.12.2026). */
+export const SEUIL_COMMENTAIRE_OBLIGATOIRE = 2
+
+/** Critères notés au seuil ou en dessous. */
+export function criteresSousSeuil(criteres: Record<string, number | null>): string[] {
+  return Object.entries(criteres).filter(([, n]) => n != null && n <= SEUIL_COMMENTAIRE_OBLIGATOIRE).map(([label]) => label)
+}
+
+/** Message d'erreur si un commentaire est exigé et absent, sinon null. */
+export function erreurCommentaire(criteres: Record<string, number | null>, remarques: string): string | null {
+  const bas = criteresSousSeuil(criteres)
+  if (bas.length === 0 || remarques.trim()) return null
+  return `Commentaire obligatoire : ${bas.length > 1 ? `${bas.length} critères sont notés` : 'un critère est noté'} ${SEUIL_COMMENTAIRE_OBLIGATOIRE} ou moins (${bas.join(', ')}). Expliquez la note dans « Remarques ».`
+}
+
 export function moyenneCriteres(criteres: Record<string, number | null>): number | null {
   const notes = Object.values(criteres).filter((n): n is number => n != null)
   if (notes.length === 0) return null
