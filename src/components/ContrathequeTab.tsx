@@ -15,6 +15,8 @@ import {
   statutEcheance,
 } from '../data/contratheque'
 import type { ContratFiche, Niveau, Rappel, StatutEcheance } from '../data/contratheque'
+import { bfaRecu2025, estimerBfa } from '../data/bfaEstimation'
+import type { Estimation } from '../data/bfaEstimation'
 import { dateFichier, exportXlsx } from '../lib/exportExcel'
 import { BarresH, CumulChart } from './DepenseCharts'
 
@@ -152,6 +154,41 @@ export default function ContrathequeTab({ onZoom }: { onZoom?: (nom: string) => 
     ]
   }, [lignesTab, moisMax])
 
+  // ---- BFA : estimation 2026 d'après les paliers du contrat (vide quand le calcul est impossible) --------------
+  const bfaLignes = useMemo(() => {
+    const rows = lignesTab
+      .filter((x) => x.c.lignesBfa.length > 0 || bfaRecu2025(x.c.id).total != null)
+      .map((x) => {
+        const c = x.c
+        const ca = x.ca
+        const sansCa = c.nfr.length === 0 || !ca
+        const ca26 = sansCa ? null : ca!.ca26
+        // Année pleine projetée : CA 2026 réalisé + CA des mois restants de l'année précédente (niveau de 2025, hypothèse [H]).
+        const caProj = sansCa ? null : ca!.ca26 + (ca!.ca25 - ca!.ca25eq)
+        const recu = bfaRecu2025(c.id)
+        const estReal: Estimation = estimerBfa(c, ca26)
+        const estProj: Estimation = estimerBfa(c, caProj)
+        // Même méthode appliquée à 2025 : permet de juger la fiabilité de l'estimation contrat par contrat (écart avec le BFA réellement reçu).
+        const theo25 = estimerBfa(c, sansCa ? null : ca!.ca25).total
+        const ligneRef = estProj.lignes.find((l) => l.calculable && l.uniteTaux === '%') ?? estProj.lignes.find((l) => l.calculable)
+        const repere = recu.total != null && recu.total > 0 && recu.devise === 'CHF' && ca && ca.ca25 > 0 && caProj != null ? (recu.total * caProj) / ca.ca25 : null
+        return { c, recu, theo25, ca25: ca?.ca25 ?? null, ca26, caProj, estReal, estProj, ligneRef, repere }
+      })
+    return rows.sort((a, b) => Math.max(b.estProj.total ?? 0, b.recu.total ?? 0) - Math.max(a.estProj.total ?? 0, a.recu.total ?? 0))
+  }, [lignesTab])
+  const totBfa = useMemo(() => {
+    const somme = (f: (x: (typeof bfaLignes)[number]) => number | null) => bfaLignes.reduce((t, x) => t + (f(x) ?? 0), 0)
+    return {
+      recu: somme((x) => (x.recu.devise === 'CHF' ? x.recu.total : null)),
+      real: somme((x) => x.estReal.total),
+      proj: somme((x) => x.estProj.total),
+      // Contrats pour lesquels le calcul est possible : comparaison à armes égales avec 2025 reçu.
+      recuCalc: somme((x) => (x.estProj.total != null && x.recu.devise === 'CHF' ? x.recu.total : null)),
+      nbCalc: bfaLignes.filter((x) => x.estProj.total != null).length,
+    }
+  }, [bfaLignes])
+  const [bfaDetail, setBfaDetail] = useState<number | null>(null)
+
   const evolution = useMemo(
     () =>
       lignesTab
@@ -204,7 +241,12 @@ export default function ContrathequeTab({ onZoom }: { onZoom?: (nom: string) => 
     for (const r of rappels) l2.push([r.niveau, r.contrat.nom, r.contrat.acheteur ?? '', r.texte])
     const l3: (string | number)[][] = [['Fournisseur', `CA ${ANNEE - 1} (période égale)`, `CA ${ANNEE}`, 'Écart CHF', 'Évolution %']]
     for (const x of evolution) l3.push([x.nom, Math.round(x.prev), Math.round(x.cur), Math.round(x.diff), x.ev == null ? '' : Math.round(x.ev * 10) / 10])
-    await exportXlsx(`contratheque_achat_${dateFichier()}`, [{ nom: 'Contrathèque', lignes: l1 }, { nom: 'Rappels', lignes: l2 }, { nom: 'Évolution CA', lignes: l3 }])
+    const l4: (string | number)[][] = [['Fournisseur', 'Acheteur', 'BFA 2025 reçu', 'Devise 2025', '2025 par la méthode', `CA ${ANNEE - 1}`, `CA ${ANNEE} réalisé`, `CA ${ANNEE} projeté`, `BFA ${ANNEE} estimé (sur CA réalisé)`, `BFA ${ANNEE} estimé (année projetée)`, 'Palier atteint', 'Taux', 'Écart au palier suivant (CHF)', `Repère : BFA 2025 × évolution du CA`, 'Remarques de calcul']]
+    for (const x of bfaLignes) {
+      const r = x.ligneRef
+      l4.push([x.c.nom, x.c.acheteur ?? '', x.recu.total ?? '', x.recu.devise, x.theo25 == null ? '' : Math.round(x.theo25), x.ca25 == null ? '' : Math.round(x.ca25), x.ca26 == null ? '' : Math.round(x.ca26), x.caProj == null ? '' : Math.round(x.caProj), x.estReal.total == null ? '' : Math.round(x.estReal.total), x.estProj.total == null ? '' : Math.round(x.estProj.total), r ? `${r.palier + 1}/${r.nbPaliers}` : '', r?.taux == null ? '' : `${r.taux} ${r.uniteTaux ?? ''}`, r?.manque != null ? Math.round(r.manque) : '', x.repere == null ? '' : Math.round(x.repere), x.estProj.lignes.map((l) => (l.calculable ? l.flags.join(', ') : `non calculé : ${l.raison}`)).filter(Boolean).join(' | ')])
+    }
+    await exportXlsx(`contratheque_achat_${dateFichier()}`, [{ nom: 'Contrathèque', lignes: l1 }, { nom: 'Rappels', lignes: l2 }, { nom: 'Évolution CA', lignes: l3 }, { nom: `BFA ${ANNEE}`, lignes: l4 }])
   }
 
   if (erreur) return <p className="text-sm text-red-600">{erreur}</p>
@@ -269,6 +311,80 @@ export default function ContrathequeTab({ onZoom }: { onZoom?: (nom: string) => 
           </table>
         </div>
         <p className="text-[11px] text-slate-400">Les rappels se recalculent à chaque ouverture d’après la date du jour (échéance, dénonciation, vérifications, dépense sur contrat échu).</p>
+      </div>
+
+      {/* ---- BFA estimé ---- */}
+      <div className="card space-y-3">
+        <div className="flex items-center gap-3 flex-wrap">
+          <h3 className="font-semibold">💰 BFA {ANNEE} estimé</h3>
+          <span className="text-xs text-slate-400">d’après les paliers du contrat — case vide = calcul impossible</span>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <Tuile t="BFA 2025 reçu" v={fmt(totBfa.recu)} s="liste communiquée (CHF, hors EUR)" />
+          <Tuile t={`BFA ${ANNEE} estimé : CA réalisé`} v={fmt(totBfa.real)} s={`${libPeriode} · ${totBfa.nbCalc} contrats calculables`} />
+          <Tuile t={`BFA ${ANNEE} estimé : année projetée`} v={fmt(totBfa.proj)} s="CA 2026 + mois restants au niveau 2025" c="text-indigo-700" />
+          <Tuile t="2025 reçu, mêmes contrats" v={fmt(totBfa.recuCalc)} s="comparaison à périmètre égal" />
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200">
+                <th className="py-2 pr-3">Fournisseur</th>
+                <th className="py-2 pr-3 text-right">BFA 2025 reçu</th>
+                <th className="py-2 pr-3 text-right text-slate-400">2025 par la méthode</th>
+                <th className="py-2 pr-3 text-right">CA 2025</th>
+                <th className="py-2 pr-3 text-right">CA {ANNEE} réalisé</th>
+                <th className="py-2 pr-3 text-right">CA {ANNEE} projeté</th>
+                <th className="py-2 pr-3">Palier (projeté)</th>
+                <th className="py-2 pr-3 text-right">BFA {ANNEE} sur CA réalisé</th>
+                <th className="py-2 pr-3 text-right">BFA {ANNEE} année projetée</th>
+                <th className="py-2 text-right text-slate-400">Repère*</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bfaLignes.map((x) => {
+                const r = x.ligneRef
+                const ouv = bfaDetail === x.c.id
+                const avert = x.estProj.lignes.some((l) => l.calculable && l.flags.length > 0)
+                return (
+                  <Fragment key={x.c.id}>
+                    <tr className="border-b border-slate-100 align-top hover:bg-slate-50 cursor-pointer" onClick={() => setBfaDetail(ouv ? null : x.c.id)}>
+                      <td className="py-1.5 pr-3"><div className="font-medium">{x.c.nom}</div><div className="text-[11px] text-slate-400">{x.c.acheteur ?? 'Non attribué'}{avert ? ' · ⚠ voir détail' : ''}</div></td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{x.recu.total != null ? `${fmt(x.recu.total)}${x.recu.devise !== 'CHF' ? ' ' + x.recu.devise : ''}` : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums text-slate-400">{x.theo25 != null ? fmt(x.theo25) : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{x.ca25 != null ? fmt(x.ca25) : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{x.ca26 != null ? fmt(x.ca26) : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{x.caProj != null ? fmt(x.caProj) : ''}</td>
+                      <td className="py-1.5 pr-3 text-xs">{r ? (<><div>{r.palier >= 0 ? `palier ${r.palier + 1}/${r.nbPaliers} · ${r.taux} ${r.uniteTaux ?? ''}` : 'palier non atteint'}</div>{r.manque != null && r.manque > 0 && <div className="text-slate-400">+{fmt(r.manque)} pour le suivant</div>}</>) : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums">{x.estReal.total != null ? fmt(x.estReal.total) : ''}</td>
+                      <td className="py-1.5 pr-3 text-right tabular-nums font-semibold text-indigo-700">{x.estProj.total != null ? fmt(x.estProj.total) : ''}</td>
+                      <td className="py-1.5 text-right tabular-nums text-slate-400">{x.repere != null ? fmt(x.repere) : ''}</td>
+                    </tr>
+                    {ouv && (
+                      <tr className="bg-slate-50 border-b border-slate-100">
+                        <td colSpan={10} className="px-3 py-2 text-xs space-y-1">
+                          {x.estProj.lignes.length === 0 && <div className="text-slate-500">Aucun palier de BFA dans le contrat : rien à calculer.</div>}
+                          {x.estProj.lignes.map((l, i) => (
+                            <div key={i}>
+                              <span className="font-medium">{l.remarque}</span> —{' '}
+                              {l.calculable ? <>palier {l.palier >= 0 ? `${l.palier + 1}/${l.nbPaliers}` : 'non atteint'}{l.taux != null && l.palier >= 0 ? ` (${l.taux} ${l.uniteTaux ?? ''})` : ''} → <strong>{fmt(l.montant ?? 0)} CHF</strong>{l.flags.length > 0 && <span className="text-amber-700"> · ⚠ {l.flags.join(' ; ')}</span>}</> : <span className="text-slate-500">non calculé : {l.raison}</span>}
+                            </div>
+                          ))}
+                          {x.recu.lignes.length > 0 && (
+                            <div className="text-slate-500">2025 : {x.recu.lignes.map((l) => `${l.lib || 'BFA'} ${l.montant != null ? fmt(l.montant) + (l.devise !== 'CHF' ? ' ' + l.devise : '') : '—'}`).join(' · ')}</div>
+                          )}
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11px] text-slate-400">
+          Hypothèses : le taux du palier atteint s’applique à tout le CA ; CA = CA total HT du fournisseur d’après les journaux (exclusions « hors … » et consortiums du contrat NON déduites : estimation plutôt haute) ; année projetée = CA {ANNEE} réalisé + mois restants au niveau {ANNEE - 1}. Bonus au volume (To, m³, litres, cartes), devise EUR, périmètres partiels et contrats sans n° fournisseur : laissés vides. « 2025 par la méthode » = même calcul appliqué au CA 2025, à comparer au BFA 2025 réellement reçu pour juger la fiabilité (écart fort = exclusions du contrat, ex. HGC). * Repère = BFA 2025 reçu × évolution du CA projeté / CA 2025 (indicatif, sans lien avec les paliers).
+        </p>
       </div>
 
       {/* ---- Liste des contrats ---- */}
