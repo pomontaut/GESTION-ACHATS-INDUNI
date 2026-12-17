@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { sansNoms } from '../lib/remarques'
 import SupplierFormulaireEvaluations from './SupplierFormulaireEvaluations'
 import type { EvalRecord } from '../data/evaluationsHistorique'
 import { canonicalizeCriteres, listSuppliers, supplierHistory } from '../data/evaluationsHistorique'
@@ -781,8 +782,8 @@ export default function SupplierZoom({
                         </td>
                         {!evaluationOnly && <td className="py-1.5 pr-2">{formatCurrency(h.ca)}</td>}
                         <td className="py-1.5 pr-2">{h.nbEvaluateurs ?? '—'}</td>
-                        <td className="py-1.5 text-slate-500 max-w-xs truncate" title={h.remarques}>
-                          {h.remarques}
+                        <td className="py-1.5 text-slate-500 max-w-xs truncate" title={sansNoms(h.remarques)}>
+                          {sansNoms(h.remarques)}
                         </td>
                       </tr>
                     ))}
