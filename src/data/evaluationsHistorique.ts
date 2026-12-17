@@ -26,14 +26,6 @@ export interface SecteurStat {
 }
 
 export const ANNEE_MIN = 2017
-/** Année en cours : toujours proposée dans les menus d'année des évaluations, même sans donnée (affichage « aucune donnée »). */
-export const ANNEE_COURANTE = 2026
-/** Ajoute l'année en cours à une liste d'années (ordre conservé : descendant ou ascendant selon la liste). */
-export function avecAnneeCourante(annees: number[]): number[] {
-  if (annees.includes(ANNEE_COURANTE)) return annees
-  const desc = annees.length > 1 && annees[0] > annees[annees.length - 1]
-  return desc ? [ANNEE_COURANTE, ...annees] : [...annees, ANNEE_COURANTE]
-}
 
 let cache: EvalRecord[] | null = null
 let pending: Promise<EvalRecord[]> | null = null

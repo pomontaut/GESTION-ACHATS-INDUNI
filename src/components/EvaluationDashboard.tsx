@@ -6,8 +6,6 @@ import { can, isAdminProfile, visibleSubs } from '../data/permissions'
 import {
   SECTEURS,
   anneesDisponibles,
-  ANNEE_COURANTE,
-  avecAnneeCourante,
   computeKpis,
   critereMoyennes,
   normalizeType,
@@ -152,7 +150,7 @@ function SecteurTab({
   const annees = useMemo(() => anneesDisponibles(all, secteur), [all, secteur])
 
   useEffect(() => {
-    if (annees.length > 0 && (annee == null || (!annees.includes(annee) && annee !== ANNEE_COURANTE))) {
+    if (annees.length > 0 && (annee == null || !annees.includes(annee))) {
       setAnnee(annees[0])
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -443,9 +441,9 @@ function ZoomLanding({ evaluationOnly, onOpen }: { evaluationOnly: boolean; onOp
 }
 
 /** Section « Analyse Dépense » : un périmètre commun (entité + année) pour tous ses onglets. */
-export default function EvaluationDashboard({ profile, section, entiteInitiale = '' }: { profile: Profile; section: SectionKey; entiteInitiale?: string }) {
+export default function EvaluationDashboard({ profile, section }: { profile: Profile; section: SectionKey }) {
   return section === 'depense' ? (
-    <FiltresSpendProvider entiteInitiale={entiteInitiale}>
+    <FiltresSpendProvider>
       <EvaluationDashboardInner profile={profile} section={section} />
     </FiltresSpendProvider>
   ) : (
@@ -538,7 +536,7 @@ function EvaluationDashboardInner({ profile, section }: { profile: Profile; sect
         <div className="sticky top-0 z-10 bg-white/95 border border-slate-200 rounded-lg px-3 py-2 flex items-center gap-3 text-sm">
           <span className="text-xs uppercase text-slate-500">Année</span>
           <select className="input !w-28 !py-1" value={annee} onChange={(e) => setAnnee(Number(e.target.value))}>
-            {avecAnneeCourante(Array.from(new Set(all.map((r) => r.annee))).sort((x, y) => y - x)).map((a) => (
+            {Array.from(new Set(all.map((r) => r.annee))).sort((x, y) => y - x).map((a) => (
               <option key={a} value={a}>{a}</option>
             ))}
           </select>

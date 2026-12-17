@@ -64,9 +64,7 @@ function Classement({ titre, lignes, bon }: { titre: string; lignes: Ligne[]; bo
   )
 }
 
-export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEvaluee, nbEnvois, nbTermines, entite }: {
-  /** Entité (ex. « BAT GE ») : tableaux limités aux évaluations de cette entité. */
-  entite?: string
+export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEvaluee, nbEnvois, nbTermines }: {
   evaluations: EvaluationFormulaire[]
   annee: number
   depenseEvaluee: number
@@ -147,7 +145,7 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
     for (const c of chantiers) for (const l of parFournisseur(c.l).sort((a, b) => b.note - a.note)) feuilleCh.push([c.nom, l.nom, l.nb, Math.round(l.note * 100) / 100])
     const feuilleCum: (string | number)[][] = [['Fournisseur', 'Évaluations', 'Chantiers', 'Note moyenne /4']]
     for (const l of [...cumul].sort((a, b) => b.note - a.note)) feuilleCum.push([l.nom, l.nb, l.chantiers, Math.round(l.note * 100) / 100])
-    await exportXlsx(`synthese_evaluations_envoyees_${entite ? entite.replace(/\s+/g, '_') + '_' : ''}${annee}_${dateFichier()}`, [
+    await exportXlsx(`synthese_evaluations_envoyees_${annee}_${dateFichier()}`, [
       { nom: 'Mensuel', lignes: feuilleMois },
       { nom: 'Par chantier', lignes: feuilleCh },
       { nom: `Cumul ${annee}`, lignes: feuilleCum },
@@ -157,8 +155,8 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
   if (evs.length === 0) {
     return (
       <div className="card">
-        <h3 className="font-semibold">Synthèse des évaluations {entite ? `${entite} ` : ''}{annee}</h3>
-        <p className="text-sm text-slate-400 mt-1">Aucune évaluation reçue par lien pour cette {entite ? 'entité et cette ' : ''}année.</p>
+        <h3 className="font-semibold">Synthèse des évaluations {annee}</h3>
+        <p className="text-sm text-slate-400 mt-1">Aucune évaluation reçue par lien pour cette année.</p>
       </div>
     )
   }
@@ -176,7 +174,7 @@ export default function SyntheseEnvoiEvaluations({ evaluations, annee, depenseEv
   return (
     <div className="card space-y-5">
       <div className="flex items-center gap-3 flex-wrap">
-        <h3 className="font-semibold">Synthèse des évaluations {entite ? `${entite} ` : ''}{annee}</h3>
+        <h3 className="font-semibold">Synthèse des évaluations {annee}</h3>
         <span className="text-xs text-slate-400">évaluations reçues par lien · notes sur 4</span>
         <button className="ml-auto text-xs border rounded px-2 py-1 hover:bg-slate-50" onClick={excel}>⬇ Excel</button>
       </div>

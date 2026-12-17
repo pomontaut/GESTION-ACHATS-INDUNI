@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { EvalRecord, GlobalFilters } from '../data/evaluationsHistorique'
-import { applyFilters, avecAnneeCourante, globalKpis } from '../data/evaluationsHistorique'
+import { applyFilters, globalKpis } from '../data/evaluationsHistorique'
 import { secteurColor } from '../data/palette'
 
 // En-tête « Dashboard évaluation » (maquette du propriétaire) : indicateurs de l'année choisie
@@ -91,7 +91,7 @@ export default function OverviewHeader({
   cfcList: string[]
 }) {
   const [avance, setAvance] = useState(false)
-  const annees = useMemo(() => avecAnneeCourante(Array.from(new Set(all.map((r) => r.annee))).sort((a, b) => a - b)), [all])
+  const annees = useMemo(() => Array.from(new Set(all.map((r) => r.annee))).sort((a, b) => a - b), [all])
   const anneesBoutons = annees.filter((a) => a >= ANNEE_MIN_BOUTONS)
 
   // Indicateurs : année de fin de période (« 2025 ») et année précédente, à filtres identiques
