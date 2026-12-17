@@ -17,6 +17,7 @@ import {
 } from '../data/invitationsEvaluation'
 import type { Invitation } from '../data/invitationsEvaluation'
 import SyntheseEnvoiEvaluations from './SyntheseEnvoiEvaluations'
+import DossierEvaluation from './DossierEvaluation'
 
 // Onglet « Envoi et suivi des évaluations » (comptes acheteurs) : envoi d'un lien d'évaluation pour UN chantier à un
 // conducteur de travaux (chantier, évaluateur, période et année imposés), puis suivi en temps réel (rafraîchi toutes les 20 s).
@@ -155,6 +156,7 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
   }, [evaluations])
 
   const [anneeSuivi, setAnneeSuivi] = useState(2026)
+  const [dossierId, setDossierId] = useState<string | null>(null)
   const [depenses, setDepenses] = useState<Record<string, number>>({})
   const duneAnnee = useMemo(() => (invitations ?? []).filter((i) => i.anneeEvaluation === anneeSuivi), [invitations, anneeSuivi])
 
@@ -338,6 +340,11 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
                     <td className="py-1.5 pr-3 text-right tabular-nums">{note(moy(evs.flatMap((e) => (e.moyenne != null ? [e.moyenne] : []))))}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{depenses[i.id] != null ? fmt(depenses[i.id]) : '—'}</td>
                     <td className="py-1.5 text-right whitespace-nowrap">
+                      {evs.length > 0 && (
+                        <button className="text-xs text-indigo-700 hover:underline mr-2" onClick={() => setDossierId(i.id)}>
+                          📂 Dossier complet
+                        </button>
+                      )}
                       {i.statut !== 'termine' && (
                         <>
                           <button className="text-xs text-indigo-700 hover:underline mr-2" onClick={() => renvoyer(i)}>Renvoyer</button>
@@ -352,6 +359,11 @@ export default function EnvoiEvaluationsTab({ profile }: { profile: Profile }) {
           </table>
         </div>
       </div>
+
+      {dossierId && (() => {
+        const inv = (invitations ?? []).find((x) => x.id === dossierId)
+        return inv ? <DossierEvaluation invitation={inv} evaluations={parInvitation.get(inv.id) ?? []} onClose={() => setDossierId(null)} /> : null
+      })()}
 
       <SyntheseEnvoiEvaluations
         evaluations={evsAnnee}
